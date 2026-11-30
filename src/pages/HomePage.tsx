@@ -54,7 +54,7 @@ export default function HomePage() {
             <ButtonLink to="/services">{t('Découvrir tous nos services')}</ButtonLink>
           </SectionTitle>
           {/* Hairline grid: 1px gaps over a line-coloured background draw the dividers. */}
-          <RevealGroup className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
+          <RevealGroup className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
             {featuredServices.map((service, i) => (
               <RevealItem key={service.slug} className="bg-white">
                 <ServiceCard service={service} variant="cell" index={i} />

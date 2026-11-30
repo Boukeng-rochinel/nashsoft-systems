@@ -27,12 +27,12 @@ export function CTABand({
           <BrandN className="relative hidden size-20 shrink-0 sm:block lg:size-24" />
           <div>
             {eyebrow && <p className="eyebrow mb-2 text-brand-300">{t(eyebrow)}</p>}
-            <h2 className="text-2xl font-bold text-white sm:text-[1.7rem]">{title}</h2>
-            {description && <p className="mt-2 max-w-xl text-sm text-slate-300 sm:text-[0.95rem]">{t(description)}</p>}
+            <h2 className="type-h2 text-white">{title}</h2>
+            {description && <p className="mt-2 max-w-xl text-sm text-mute sm:text-base">{t(description)}</p>}
           </div>
         </Reveal>
         <Reveal delay={0.1} className="shrink-0">
-          <ButtonLink to={cta.href} size="lg" className="ring-1 ring-white/20">
+          <ButtonLink to={cta.href} size="lg" className="">
             {t(cta.label)}
           </ButtonLink>
         </Reveal>

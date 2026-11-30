@@ -60,7 +60,7 @@
 - [x] White sections
 - [x] Light cards
 - [x] Dark cards
-- [ ] Theme consistency
+- [x] Theme consistency (flat colour tokens, one type scale, unified radii)
 - [ ] Responsive theme
 
 ## QA

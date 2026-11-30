@@ -62,7 +62,7 @@ export function SocialIcons({ tone = 'light', className }: { tone?: 'light' | 'd
   const entries = (Object.keys(icons) as SocialKey[]).filter((k) => always.includes(k) || profiles[k])
   const chip = cn(
     'inline-flex size-9 items-center justify-center rounded-full border transition-colors duration-200',
-    tone === 'dark' ? 'border-white/15 text-slate-300' : 'border-line-strong text-navy/70',
+    tone === 'dark' ? 'border-line-dark text-mute' : 'border-line-strong text-navy/70',
   )
   return (
     <ul className={cn('flex items-center gap-2', className)}>

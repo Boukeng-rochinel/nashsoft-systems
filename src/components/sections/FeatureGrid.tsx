@@ -29,7 +29,7 @@ export function FeatureGrid({ items, variant = 'cards', columns = 4, className }
               className={cn('relative px-1 py-5 sm:px-6 sm:py-0', i > 0 && 'border-t border-line sm:border-t-0', i % columns !== 0 && 'lg:border-l lg:border-line')}
             >
               {Icon && <Icon aria-hidden className="size-8 text-brand" strokeWidth={1.5} />}
-              <h3 className="mt-4 font-display text-base font-semibold text-navy">{t(item.title)}</h3>
+              <h3 className="type-h4 mt-4 text-navy">{t(item.title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate">{t(item.description)}</p>
             </RevealItem>
           )
@@ -37,14 +37,14 @@ export function FeatureGrid({ items, variant = 'cards', columns = 4, className }
         if (variant === 'compact') {
           return (
             <RevealItem key={item.title}>
-              <div className="flex h-full items-start gap-3.5 rounded-xl border border-line bg-white p-4 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
+              <div className="flex h-full items-start gap-3.5 rounded-lg border border-line bg-white p-4 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
                 {Icon && (
                   <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand">
                     <Icon className="size-5" strokeWidth={1.8} />
                   </span>
                 )}
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-navy">{t(item.title)}</h3>
+                  <h3 className="type-h4 text-navy">{t(item.title)}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate">{t(item.description)}</p>
                 </div>
               </div>
@@ -56,25 +56,25 @@ export function FeatureGrid({ items, variant = 'cards', columns = 4, className }
           <RevealItem key={item.title}>
             <div
               className={cn(
-                'group h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1',
+                'group h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1',
                 dark
-                  ? 'border border-brand/25 bg-navy-900/70 hover:border-brand-300/50'
-                  : 'border border-line bg-white shadow-card hover:border-brand/30 hover:shadow-card-hover',
+                  ? 'border border-line-dark bg-navy-900 hover:border-brand-300'
+                  : 'border border-line bg-white shadow-card hover:border-brand hover:shadow-card-hover',
               )}
             >
               {Icon && (
                 <span
                   aria-hidden
                   className={cn(
-                    'inline-flex size-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105',
-                    dark ? 'bg-brand text-white' : 'bg-brand-50 text-brand ring-1 ring-brand/10',
+                    'inline-flex size-12 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-105',
+                    dark ? 'bg-brand text-white' : 'bg-brand-50 text-brand',
                   )}
                 >
                   <Icon className="size-6" strokeWidth={1.7} />
                 </span>
               )}
-              <h3 className={cn('mt-5 font-display text-base font-semibold', dark ? 'text-white' : 'text-navy')}>{t(item.title)}</h3>
-              <p className={cn('mt-2 text-sm leading-relaxed', dark ? 'text-slate-400' : 'text-slate')}>{t(item.description)}</p>
+              <h3 className={cn('type-h4 mt-5', dark ? 'text-white' : 'text-navy')}>{t(item.title)}</h3>
+              <p className={cn('mt-2 text-sm leading-relaxed', dark ? 'text-mute' : 'text-slate')}>{t(item.description)}</p>
             </div>
           </RevealItem>
         )

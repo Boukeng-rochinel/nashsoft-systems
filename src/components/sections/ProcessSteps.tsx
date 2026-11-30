@@ -41,19 +41,19 @@ export function ProcessSteps({ steps = processSteps, variant = 'inline', cols: c
         />
         {steps.map((step, i) => (
           <motion.li key={step.title} variants={fadeUp} className="group relative flex items-start gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
-            {i < steps.length - 1 && <span aria-hidden className="absolute top-16 -bottom-8 left-8 w-px bg-brand/20 lg:hidden" />}
+            {i < steps.length - 1 && <span aria-hidden className="absolute top-16 -bottom-8 left-8 w-px bg-line-strong lg:hidden" />}
             <span
               aria-hidden
               className="relative inline-flex size-16 shrink-0 items-center justify-center rounded-full border border-line bg-white text-brand shadow-card transition-all duration-300 group-hover:border-transparent group-hover:bg-brand group-hover:text-white"
             >
               <step.icon className="size-6" strokeWidth={1.6} />
-              <span className="absolute -top-1 -right-1 inline-flex size-6 items-center justify-center rounded-full bg-navy font-display text-[0.65rem] font-bold text-white ring-4 ring-light">
+              <span className="absolute -top-1 -right-1 inline-flex size-6 items-center justify-center rounded-full bg-navy font-display text-xs font-bold text-white ring-4 ring-light">
                 {i + 1}
               </span>
             </span>
             <div className="pt-2 lg:mt-5 lg:pt-0">
-              <h3 className="font-display text-base font-semibold text-navy">{t(step.title)}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate lg:mx-auto lg:max-w-[12rem] lg:text-[0.8rem]">{t(step.description)}</p>
+              <h3 className="type-h4 text-navy">{t(step.title)}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate lg:mx-auto lg:max-w-[12rem] lg:text-sm">{t(step.description)}</p>
             </div>
           </motion.li>
         ))}
@@ -78,7 +78,7 @@ export function ProcessSteps({ steps = processSteps, variant = 'inline', cols: c
               <span className="font-display text-sm font-semibold text-brand tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <step.icon aria-hidden className="size-[18px] text-slate/70" strokeWidth={1.6} />
             </div>
-            <h3 className="mt-4 font-display text-base font-semibold text-navy">{t(step.title)}</h3>
+            <h3 className="type-h4 mt-4 text-navy">{t(step.title)}</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate">{t(step.description)}</p>
           </motion.li>
         ))}
@@ -107,7 +107,7 @@ export function ProcessSteps({ steps = processSteps, variant = 'inline', cols: c
               >
                 <div className="flex shrink-0 items-center lg:w-full">
                   {dark ? (
-                    <span className="inline-flex size-11 items-center justify-center rounded-full border border-brand-300/40 bg-navy-900 font-display text-sm font-bold text-brand-300">
+                    <span className="inline-flex size-11 items-center justify-center rounded-full border border-brand-300 bg-navy-900 font-display text-sm font-bold text-brand-300">
                       {t(String(i + 1).padStart(2, '0'))}
                     </span>
                   ) : (
@@ -123,15 +123,15 @@ export function ProcessSteps({ steps = processSteps, variant = 'inline', cols: c
                   )}
                   {!last && (
                     <span aria-hidden className="mx-3 hidden h-px flex-1 items-center lg:flex">
-                      <span className={cn('h-px flex-1', dark ? 'bg-brand-300/30' : 'bg-brand/25')} />
-                      <ArrowRight className={cn('-ml-1 size-3.5', dark ? 'text-brand-300/60' : 'text-brand/60')} />
+                      <span className={cn('h-px flex-1', dark ? 'bg-line-dark' : 'bg-line-strong')} />
+                      <ArrowRight className={cn('-ml-1 size-3.5', dark ? 'text-brand-300' : 'text-brand/60')} />
                     </span>
                   )}
                 </div>
                 <div className="lg:mt-5">
                   {!dark && <p className="font-display text-xs font-bold text-brand">{t(String(i + 1).padStart(2, '0'))}</p>}
-                  <h3 className={cn('mt-1 font-display text-[0.95rem] font-semibold', dark ? 'text-white' : 'text-navy')}>{t(step.title)}</h3>
-                  <p className={cn('mt-1.5 text-[0.8rem] leading-relaxed', dark ? 'text-slate-400' : 'text-slate')}>{t(step.description)}</p>
+                  <h3 className={cn('type-h4 mt-1', dark ? 'text-white' : 'text-navy')}>{t(step.title)}</h3>
+                  <p className={cn('mt-1.5 text-sm leading-relaxed', dark ? 'text-mute' : 'text-slate')}>{t(step.description)}</p>
                 </div>
             </motion.li>
           )

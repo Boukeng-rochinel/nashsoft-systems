@@ -44,9 +44,9 @@ export function NewsletterForm({ tone = 'light' }: { tone?: 'light' | 'dark' }) 
           aria-invalid={errors.email ? 'true' : 'false'}
           aria-describedby={errors.email ? `${id}-error` : done ? `${id}-status` : undefined}
           className={cn(
-            'h-12 w-full rounded-full border pr-14 pl-5 text-[0.9rem] transition-[border-color,box-shadow] outline-none focus:ring-4',
+            'h-12 w-full rounded-md border pr-14 pl-5 text-base transition-[border-color,box-shadow] outline-none focus:ring-4',
             dark
-              ? 'border-white/15 bg-white/5 text-white placeholder:text-slate-400 focus:border-brand-300/60 focus:ring-brand-300/10'
+              ? 'border-line-dark bg-navy-900 text-white placeholder:text-mute focus:border-brand-300 focus:ring-brand-300'
               : 'border-line-strong bg-white text-navy placeholder:text-slate focus:border-brand focus:ring-brand/10',
             errors.email && 'border-red-400',
           )}
@@ -56,7 +56,7 @@ export function NewsletterForm({ tone = 'light' }: { tone?: 'light' | 'dark' }) 
           type="submit"
           disabled={isSubmitting}
           aria-label={t('S’inscrire à la newsletter')}
-          className="absolute right-1.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-600 disabled:opacity-60"
+          className="absolute right-1.5 inline-flex size-9 shrink-0 items-center justify-center rounded-sm bg-brand text-white transition-colors hover:bg-brand-600 disabled:opacity-60"
         >
           {isSubmitting ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : done ? <Check aria-hidden className="size-4" /> : <ArrowRight aria-hidden className="size-4" />}
         </button>

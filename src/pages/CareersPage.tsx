@@ -33,7 +33,7 @@ function JobItem({ job }: { job: Job }) {
   const panelId = useId()
 
   return (
-    <div className={cn('rounded-2xl border bg-white shadow-card transition-colors', open ? 'border-brand/40' : 'border-line hover:border-brand/30')}>
+    <div className={cn('rounded-lg border bg-white shadow-card transition-colors', open ? 'border-brand' : 'border-line hover:border-brand')}>
       <h3>
         <button
           type="button"

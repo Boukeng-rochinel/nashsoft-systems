@@ -23,11 +23,11 @@ export function WhyUs() {
           <span aria-hidden className="inline-flex size-6 items-center justify-center rounded-full bg-white">
             <Star className="size-3.5 fill-brand" />
           </span>{tr('Pourquoi nous choisir')}</motion.p>
-        <motion.h2 variants={fadeUp} className="mt-6 text-[2rem] leading-[1.1] font-bold sm:text-[2.6rem]">{tr('Une expertise qui fait')}{' '}
+        <motion.h2 variants={fadeUp} className="type-h2 mt-6">{tr('Une expertise qui fait')}{' '}
           <AccentText>{tr('la différence')}</AccentText>
         </motion.h2>
-        <motion.p variants={fadeUp} className="mt-7 max-w-md text-base leading-relaxed text-slate sm:text-[1.05rem]">{tr('Nous ne sommes pas seulement des développeurs. Nous sommes votre partenaire technologique pour la réussite de vos projets.')}</motion.p>
-        <motion.ul variants={fadeUp} className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-line bg-light/80 p-4 sm:grid-cols-3 sm:gap-0 sm:p-5">
+        <motion.p variants={fadeUp} className="mt-7 max-w-md text-base leading-relaxed text-slate sm:text-base">{tr('Nous ne sommes pas seulement des développeurs. Nous sommes votre partenaire technologique pour la réussite de vos projets.')}</motion.p>
+        <motion.ul variants={fadeUp} className="mt-8 grid grid-cols-1 gap-4 rounded-lg border border-line bg-light/80 p-4 sm:grid-cols-3 sm:gap-0 sm:p-5">
           {trust.map((t, i) => (
             <li key={t.label} className={cn('flex items-center gap-3 sm:px-4', i > 0 && 'sm:border-l sm:border-line', i === 0 && 'sm:pl-1')}>
               <t.icon aria-hidden className="size-6 shrink-0 text-brand" strokeWidth={1.8} />
@@ -42,15 +42,15 @@ export function WhyUs() {
           <RevealItem key={item.title} className="h-full">
             <Link
               to={item.href}
-              className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-card-hover sm:p-7"
+              className="group flex h-full flex-col rounded-lg border border-line bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover sm:p-7"
             >
               <div className="flex items-start justify-between">
-                <span aria-hidden className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+                <span aria-hidden className="inline-flex size-14 items-center justify-center rounded-lg bg-brand-50 text-brand">
                   <item.icon className="size-7" strokeWidth={1.6} />
                 </span>
                 <span className="font-display text-sm font-semibold text-slate">{tr(String(i + 1).padStart(2, '0'))}</span>
               </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-navy sm:text-xl">{tr(item.title)}</h3>
+              <h3 className="type-h4 mt-5 text-navy">{tr(item.title)}</h3>
               <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate">{tr(item.description)}</p>
               <div className="mt-6 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand">{tr('En savoir plus')}{' '}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />

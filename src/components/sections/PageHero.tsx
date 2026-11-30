@@ -34,7 +34,7 @@ export function PageHero({ breadcrumbs, eyebrow, eyebrowIcon: EyebrowIcon, title
     <section
       data-theme="dark"
       className={cn(
-        'relative isolate flex items-center overflow-hidden bg-navy-950 text-slate-200',
+        'relative isolate flex items-center overflow-hidden bg-navy-950 text-white',
         size === 'full' ? 'min-h-[calc(100svh-4.5rem)] lg:min-h-[calc(100svh-5rem)]' : 'min-h-[30rem] lg:min-h-[min(40rem,calc(100svh-5rem))]',
         className,
       )}
@@ -62,14 +62,14 @@ export function PageHero({ breadcrumbs, eyebrow, eyebrowIcon: EyebrowIcon, title
           <motion.h1
             variants={fadeUp}
             className={cn(
-              'mt-5 leading-[1.08] font-semibold text-white',
-              size === 'full' ? 'text-[2.3rem] sm:text-[3.4rem] lg:text-[4rem]' : 'text-[2.1rem] sm:text-5xl lg:text-[3.2rem]',
+              'mt-5 text-white',
+              size === 'full' ? 'type-display' : 'type-h1',
             )}
           >
             {title}
           </motion.h1>
           {description && (
-            <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-[1.05rem]">
+            <motion.p variants={fadeUp} className="type-lead mt-6 max-w-xl text-white">
               {description}
             </motion.p>
           )}
@@ -79,13 +79,13 @@ export function PageHero({ breadcrumbs, eyebrow, eyebrowIcon: EyebrowIcon, title
             </motion.div>
           )}
           {highlights && highlights.length > 0 && (
-            <motion.ul variants={fadeUp} className="mt-12 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+            <motion.ul variants={fadeUp} className="mt-12 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/20 pt-6 sm:grid-cols-4">
               {highlights.map((h) => (
-                <li key={h.title} className="flex items-center gap-2.5 text-[0.78rem] leading-tight">
+                <li key={h.title} className="flex items-center gap-2.5 text-xs leading-tight">
                   {h.icon && <h.icon aria-hidden className="size-5 shrink-0 text-brand-300" strokeWidth={1.8} />}
                   <span>
                     <span className="block font-semibold text-white">{t(h.title)}</span>
-                    {h.description && <span className="text-slate-300">{t(h.description)}</span>}
+                    {h.description && <span className="text-mute">{t(h.description)}</span>}
                   </span>
                 </li>
               ))}

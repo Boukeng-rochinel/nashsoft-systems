@@ -8,8 +8,8 @@ const toneClasses: Record<SectionTone, string> = {
   white: 'bg-white text-ink',
   light: 'bg-light text-ink',
   mist: 'bg-mist text-ink',
-  navy: 'bg-navy text-slate-300',
-  dark: 'bg-navy-950 text-slate-300',
+  navy: 'bg-navy text-mute',
+  dark: 'bg-navy-950 text-mute',
 }
 
 const isDarkTone = (tone: SectionTone) => tone === 'dark' || tone === 'navy'

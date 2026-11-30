@@ -70,18 +70,18 @@ export function IndustrySelector({ industries = allIndustries, tone = 'light', c
               onClick={() => setIndex(i)}
               onKeyDown={onKeyDown}
               className={cn(
-                'relative shrink-0 snap-start rounded-full px-5 py-2.5 font-display text-[0.8rem] font-semibold transition-colors duration-300',
+                'relative shrink-0 snap-start rounded-md px-5 py-2.5 font-display text-sm font-semibold transition-colors duration-300',
                 selected
                   ? 'text-white'
                   : dark
-                    ? 'border border-white/15 text-slate-200 hover:border-brand-300/50 hover:text-white'
-                    : 'border border-line bg-white text-navy hover:border-brand/40 hover:text-brand',
+                    ? 'border border-line-dark text-mute hover:border-brand-300 hover:text-white'
+                    : 'border border-line bg-white text-navy hover:border-brand hover:text-brand',
               )}
             >
               {selected && (
                 <motion.span
                   layoutId={`${baseId}-pill`}
-                  className="absolute inset-0 rounded-full bg-brand"
+                  className="absolute inset-0 rounded-md bg-brand"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}
@@ -97,8 +97,8 @@ export function IndustrySelector({ industries = allIndustries, tone = 'light', c
         aria-labelledby={`${baseId}-tab-${index}`}
         tabIndex={0}
         className={cn(
-          'mt-5 overflow-hidden rounded-2xl border bg-white',
-          dark ? 'border-brand-300/30' : 'border-line shadow-[0_24px_50px_-28px_rgb(6_20_38/0.35)]',
+          'mt-5 overflow-hidden rounded-lg border bg-white',
+          dark ? 'border-brand-300' : 'border-line shadow-float',
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -112,11 +112,11 @@ export function IndustrySelector({ industries = allIndustries, tone = 'light', c
           >
             <div className="p-6 sm:p-8">
               <div className="flex items-start gap-4">
-                <span aria-hidden className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
+                <span aria-hidden className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
                   <active.icon className="size-6" strokeWidth={1.8} />
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-bold text-brand">{t(active.name)}</h3>
+                  <h3 className="type-h3 text-brand">{t(active.name)}</h3>
                   <p className="mt-0.5 font-display text-sm font-semibold text-navy">{t(active.headline)}</p>
                 </div>
               </div>
@@ -133,7 +133,7 @@ export function IndustrySelector({ industries = allIndustries, tone = 'light', c
             </div>
             <div className="relative min-h-64 overflow-hidden md:min-h-0">
               <SmartImage src={active.image} alt="" width={1000} height={750} wrapperClassName="absolute inset-0" className="size-full object-cover" />
-              <div className="absolute right-4 bottom-4 left-4 flex items-center gap-3 rounded-xl border border-white/60 bg-white/85 p-3 shadow-float backdrop-blur-md sm:left-auto sm:max-w-[16rem]">
+              <div className="absolute right-4 bottom-4 left-4 flex items-center gap-3 rounded-lg border border-line bg-white p-3 shadow-float sm:left-auto sm:max-w-[16rem]">
                 <span aria-hidden className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
                   <active.icon className="size-[18px]" strokeWidth={1.8} />
                 </span>

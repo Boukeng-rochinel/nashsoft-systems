@@ -24,7 +24,7 @@ export function SectionTitle({ eyebrow, title, description, tone = 'light', alig
       initial="hidden"
       whileInView="show"
       viewport={revealViewport}
-      className={cn('max-w-xl', align === 'center' && 'mx-auto text-center', className)}
+      className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center', className)}
     >
       {eyebrow && (
         <motion.p variants={fadeUp} className={cn('eyebrow mb-3 flex items-center gap-2', align === 'center' && 'justify-center', dark ? 'text-brand-300' : 'text-brand')}>
@@ -32,10 +32,10 @@ export function SectionTitle({ eyebrow, title, description, tone = 'light', alig
         </motion.p>
       )}
       <motion.div variants={fadeUp}>
-        <Heading className={cn('text-[1.7rem] leading-[1.18] font-bold sm:text-[2rem] lg:text-[2.1rem]', dark && 'text-white')}>{title}</Heading>
+        <Heading className={cn('type-h2', dark && 'text-white')}>{title}</Heading>
       </motion.div>
       {description && (
-        <motion.p variants={fadeUp} className={cn('mt-4 text-[0.95rem] leading-relaxed', dark ? 'text-slate-300' : 'text-slate')}>
+        <motion.p variants={fadeUp} className={cn('type-lead mt-5', dark ? 'text-mute' : 'text-slate')}>
           {description}
         </motion.p>
       )}

@@ -44,7 +44,7 @@ export function ArchitectureStack({ layers, icons = [], tone = 'dark', className
             <div
               className={cn(
                 'flex flex-col gap-3 rounded-2xl p-3.5 sm:flex-row sm:items-center sm:gap-4',
-                dark ? 'border border-brand/25 bg-navy-900/80 backdrop-blur' : 'border border-line bg-white shadow-card',
+                dark ? 'border border-line-dark bg-navy-900' : 'border border-line bg-white shadow-card',
               )}
             >
               <div className="flex items-center gap-3 sm:w-48 sm:shrink-0">

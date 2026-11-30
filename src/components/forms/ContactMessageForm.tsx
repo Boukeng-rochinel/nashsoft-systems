@@ -8,7 +8,7 @@ import { CONTACT_SUBJECTS, contactMessageSchema, type ContactMessage, type Conta
 import { submitContactMessage } from '@/lib/api'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
-import { glassButton } from '@/lib/styles'
+import { solidButton } from '@/lib/styles'
 import { useCaptcha } from '@/hooks/useCaptcha'
 import { useTheme } from '@/hooks/useTheme'
 import { Turnstile } from './Turnstile'
@@ -21,14 +21,14 @@ const emptyToUndefined = (v: unknown) => (typeof v === 'string' && v.trim() === 
 const field = (invalid: boolean) =>
   cn(
     'w-full rounded-lg border bg-white text-sm text-navy transition-[border-color,box-shadow] outline-none placeholder:text-slate/70 focus:border-brand focus:ring-4 focus:ring-brand/10',
-    'on-dark:border-white/12 on-dark:bg-white/[0.04] on-dark:text-white on-dark:placeholder:text-slate-400 on-dark:focus:border-brand-300/70 on-dark:focus:ring-brand-300/10',
+    'on-dark:border-line-dark on-dark:bg-navy-900 on-dark:text-white on-dark:placeholder:text-mute on-dark:focus:border-brand-300 on-dark:focus:ring-brand-300',
     invalid ? 'border-red-400' : 'border-line-strong',
   )
 
 function Field({ id, label, required, error, children }: { id: string; label: string; required?: boolean; error?: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-[0.85rem] font-medium text-navy on-dark:text-slate-200">
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-navy on-dark:text-mute">
         {t(label)}
         {required && (
           <span aria-hidden className="text-red-500">
@@ -88,13 +88,13 @@ export function ContactMessageForm() {
     <AnimatePresence mode="wait" initial={false}>
       {status ? (
         <motion.div key="done" role="status" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-col items-center py-12 text-center">
-          <span className="inline-flex size-14 items-center justify-center rounded-full bg-brand-50 text-brand on-dark:bg-brand-300/10 on-dark:text-brand-300">
+          <span className="inline-flex size-14 items-center justify-center rounded-full bg-brand-50 text-brand on-dark:bg-line-dark on-dark:text-brand-300">
             <CircleCheck aria-hidden className="size-7" />
           </span>
-          <h3 className="mt-5 font-display text-xl font-bold text-navy on-dark:text-white">
+          <h3 className="type-h3 mt-5 text-navy on-dark:text-white">
             {t(status.kind === 'sent' ? 'Merci, votre message est envoyé !' : 'Plus qu’un clic pour envoyer votre message')}
           </h3>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate on-dark:text-slate-300">
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate on-dark:text-mute">
             {status.kind === 'sent' ? (
               'Nous vous répondons dans les plus brefs délais, généralement sous 24 h ouvrées.'
             ) : (
@@ -166,7 +166,7 @@ export function ContactMessageForm() {
                   </option>
                 ))}
               </select>
-              <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-slate on-dark:text-slate-400" />
+              <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-slate on-dark:text-mute" />
             </div>
           </Field>
 
@@ -212,13 +212,13 @@ export function ContactMessageForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={cn('group inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-xl font-display text-[0.95rem] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-70', glassButton)}
+              className={cn('group inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-lg font-display text-base font-semibold transition-colors disabled:pointer-events-none disabled:opacity-70', solidButton)}
             >
               {isSubmitting ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Send aria-hidden className="size-4" />}
               {t(isSubmitting ? 'Envoi en cours…' : 'Envoyer le message')}
               {!isSubmitting && <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />}
             </button>
-            <p className="mt-3 text-center text-[0.75rem] text-slate on-dark:text-slate-400">{t('En envoyant ce message, vous acceptez notre')}{' '}
+            <p className="mt-3 text-center text-xs text-slate on-dark:text-mute">{t('En envoyant ce message, vous acceptez notre')}{' '}
               <Link to="/confidentialite" className="font-medium text-brand hover:text-brand-600 on-dark:text-brand-300">{t('politique de confidentialité')}</Link>
               .
             </p>

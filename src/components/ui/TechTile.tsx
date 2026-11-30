@@ -9,7 +9,7 @@ export function TechMark({ tech, size = 'md' }: { tech: Technology; size?: 'sm' 
       aria-hidden
       className={cn(
         'inline-flex shrink-0 items-center justify-center rounded-lg font-display font-bold tracking-tight',
-        size === 'sm' && 'size-7 text-[0.6rem]',
+        size === 'sm' && 'size-7 text-xs',
         size === 'md' && 'size-10 text-xs',
         size === 'lg' && 'size-12 text-sm',
       )}
@@ -25,16 +25,16 @@ export function TechTile({ tech, tone = 'light', caption }: { tech: Technology; 
   return (
     <div
       className={cn(
-        'group flex h-full flex-col items-start gap-3 rounded-xl p-4 transition-all duration-300 hover:-translate-y-1',
+        'group flex h-full flex-col items-start gap-3 rounded-lg p-4 transition-all duration-300 hover:-translate-y-1',
         tone === 'light'
           ? 'border border-line bg-white shadow-card hover:shadow-card-hover'
-          : 'border border-brand/25 bg-navy-900/80 hover:border-brand-300/50',
+          : 'border border-line-dark bg-navy-900 hover:border-brand-300',
       )}
     >
       <TechMark tech={tech} />
       <div>
         <p className={cn('font-display text-sm font-semibold', tone === 'light' ? 'text-navy' : 'text-white')}>{t(tech.name)}</p>
-        <p className={cn('mt-0.5 text-xs', tone === 'light' ? 'text-slate' : 'text-slate-400')}>{t(caption ?? tech.category)}</p>
+        <p className={cn('mt-0.5 text-xs', tone === 'light' ? 'text-slate' : 'text-mute')}>{t(caption ?? tech.category)}</p>
       </div>
     </div>
   )
@@ -45,8 +45,8 @@ export function TechChip({ name, tone = 'light' }: { name: string; tone?: 'light
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-md px-2 py-0.5 text-[0.7rem] font-medium',
-        tone === 'light' ? 'bg-brand-50 text-brand' : 'bg-white/8 text-brand-300 ring-1 ring-white/10',
+        'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium',
+        tone === 'light' ? 'bg-brand-50 text-brand' : 'bg-navy-900 text-brand-300 ring-1 ring-line-dark',
       )}
     >
       {t(name)}

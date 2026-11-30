@@ -2,33 +2,31 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from '@/i18n/router'
 import { ArrowRight, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import { glassButton } from '@/lib/styles'
+import { solidButton } from '@/lib/styles'
 
 type Variant = 'primary' | 'secondary' | 'glass' | 'outline-dark' | 'white' | 'link' | 'link-dark'
 type Size = 'sm' | 'md' | 'lg'
 
-/** Pill buttons, no gradients or glow. Primary = liquid glass: translucent fill, blur, brand-blue border. */
+/** Flat, crisp buttons: solid fills, small radius, no gradients, glow, blur or transparency. */
 const base =
-  'group/btn relative inline-flex items-center justify-center gap-2 rounded-full font-display font-medium whitespace-nowrap transition-colors duration-200 ease-out disabled:pointer-events-none disabled:opacity-60'
-
-const glass = glassButton
+  'group/btn relative inline-flex items-center justify-center gap-2 rounded-md font-display font-semibold tracking-[-0.005em] whitespace-nowrap transition-colors duration-200 ease-out disabled:pointer-events-none disabled:opacity-60'
 
 const variants: Record<Variant, string> = {
-  primary: glass,
+  primary: solidButton,
   secondary:
-    'border-[1.5px] border-brand bg-white text-brand hover:bg-brand-50 on-dark:border-white/70 on-dark:bg-transparent on-dark:text-white on-dark:hover:bg-white/10',
-  /** Liquid-glass: translucent fill, backdrop blur, brand-blue border. */
-  glass,
-  'outline-dark':'border-[1.5px] border-white/70 bg-transparent text-white hover:bg-white/10',
+    'border-[1.5px] border-navy bg-white text-navy hover:bg-navy hover:text-white on-dark:border-white on-dark:bg-transparent on-dark:text-white on-dark:hover:bg-white on-dark:hover:text-navy',
+  /** Kept as an alias of primary for existing call sites. */
+  glass: solidButton,
+  'outline-dark': 'border-[1.5px] border-white bg-transparent text-white hover:bg-white hover:text-navy',
   white: 'bg-white text-navy hover:bg-brand-50 hover:text-brand',
   link: 'px-0! py-0! text-brand hover:text-brand-600',
   'link-dark': 'px-0! py-0! text-brand-300 hover:text-white',
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'h-9 px-4 text-[0.8rem]',
+  sm: 'h-9 px-4 text-sm',
   md: 'h-11 px-6 text-sm',
-  lg: 'h-13 px-7 text-[0.95rem]',
+  lg: 'h-13 px-7 text-base',
 }
 
 interface CommonProps {

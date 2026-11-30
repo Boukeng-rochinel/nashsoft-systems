@@ -72,18 +72,18 @@ export function CardSkeleton({
       {...(announce ? { role: 'status', 'aria-live': 'polite' as const, 'aria-busy': true, 'aria-label': label } : { 'aria-hidden': true })}
       style={{ width, height }}
       className={cn(
-        'flex overflow-hidden rounded-2xl border',
+        'flex overflow-hidden rounded-lg border',
         variant === 'row' ? 'flex-row gap-4 p-4' : 'flex-col',
-        dark ? 'border-white/10 bg-navy-900/70' : 'border-line bg-white shadow-card',
+        dark ? 'border-line-dark bg-navy-900' : 'border-line bg-white shadow-card',
         className,
       )}
     >
       <div aria-hidden className={cn('contents')}>
         {variant === 'media' && <div className={cn('skeleton w-full', dark && 'skeleton-dark')} style={{ aspectRatio: imageAspect }} />}
-        {variant === 'row' && <div className={cn(block, 'w-28 shrink-0 rounded-xl sm:w-40')} style={{ aspectRatio: imageAspect }} />}
+        {variant === 'row' && <div className={cn(block, 'w-28 shrink-0 rounded-lg sm:w-40')} style={{ aspectRatio: imageAspect }} />}
         {variant === 'compact' && (
           <div className="px-5 pt-5">
-            <div className={cn(block, 'size-11 rounded-xl')} />
+            <div className={cn(block, 'size-11 rounded-lg')} />
           </div>
         )}
         {body}

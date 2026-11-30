@@ -48,16 +48,16 @@ export default function ContactPage() {
     <section data-theme={theme} className={cn('relative isolate overflow-hidden', dark ? 'bg-navy-950' : 'bg-white')}>
       <Container className="py-14 md:py-20">
         {/* One card: coordinates + map on the left, message form on the right */}
-        <Reveal className="grid overflow-hidden rounded-2xl border border-line bg-white shadow-card lg:grid-cols-[5fr_7fr] on-dark:border-white/10 on-dark:bg-navy-900/70 on-dark:shadow-none">
+        <Reveal className="grid overflow-hidden rounded-lg border border-line bg-white shadow-card lg:grid-cols-[5fr_7fr] on-dark:border-line-dark on-dark:bg-navy-900 on-dark:shadow-none">
           <motion.div
             variants={stagger(0.06, 0.05)}
             initial="hidden"
             animate="show"
-            className="flex min-w-0 flex-col border-b border-line bg-[#f7f9fc] p-6 sm:p-8 lg:border-r lg:border-b-0 on-dark:border-white/10 on-dark:bg-white/[0.02]"
+            className="flex min-w-0 flex-col border-b border-line bg-light p-6 sm:p-8 lg:border-r lg:border-b-0 on-dark:border-line-dark on-dark:bg-navy-900"
           >
             <motion.div variants={fadeUp}>
-              <h2 className="font-display text-xl font-bold text-navy sm:text-2xl on-dark:text-white">{t('Parlez à notre équipe')}</h2>
-              <p className="mt-2 text-[0.9rem] leading-relaxed text-slate on-dark:text-slate-300">
+              <h2 className="type-h3 text-navy on-dark:text-white">{t('Parlez à notre équipe')}</h2>
+              <p className="mt-2 text-base leading-relaxed text-slate on-dark:text-mute">
                 {t('Choisissez le canal qui vous convient : nous répondons à chaque demande sous 24 heures ouvrées.')}
               </p>
             </motion.div>
@@ -65,12 +65,12 @@ export default function ContactPage() {
             <motion.dl variants={fadeUp} className="mt-8 space-y-5">
               {info.map((item) => (
                 <div key={item.title} className="flex gap-4">
-                  <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand ring-1 ring-line on-dark:bg-white/[0.06] on-dark:text-brand-300 on-dark:ring-white/10">
+                  <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand ring-1 ring-line on-dark:bg-navy-900 on-dark:text-brand-300 on-dark:ring-line-dark">
                     <item.icon className="size-[18px]" strokeWidth={1.9} />
                   </span>
                   <div className="min-w-0">
-                    <dt className="text-[0.75rem] font-medium text-slate on-dark:text-slate-400">{t(item.title)}</dt>
-                    <dd className="mt-0.5 text-[0.92rem] font-semibold break-words text-navy on-dark:text-white">
+                    <dt className="text-xs font-medium text-slate on-dark:text-mute">{t(item.title)}</dt>
+                    <dd className="mt-0.5 text-base font-semibold break-words text-navy on-dark:text-white">
                       {item.href ? (
                         <a href={item.href} className="transition-colors hover:text-brand on-dark:hover:text-brand-300">
                           {t(item.lines[0])}
@@ -79,7 +79,7 @@ export default function ContactPage() {
                         t(item.lines[0])
                       )}
                     </dd>
-                    <dd className="text-[0.78rem] text-slate on-dark:text-slate-400">{t(item.lines[1])}</dd>
+                    <dd className="text-xs text-slate on-dark:text-mute">{t(item.lines[1])}</dd>
                   </div>
                 </div>
               ))}
@@ -91,8 +91,8 @@ export default function ContactPage() {
           </motion.div>
 
           <div className="p-6 sm:p-8 lg:p-10">
-            <h2 className="font-display text-xl font-bold text-navy sm:text-2xl on-dark:text-white">{t('Envoyez-nous un message')}</h2>
-            <p className="mt-2 mb-7 text-[0.9rem] text-slate on-dark:text-slate-300">{t('Nous serons ravis de vous répondre dans les plus brefs délais.')}</p>
+            <h2 className="type-h3 text-navy on-dark:text-white">{t('Envoyez-nous un message')}</h2>
+            <p className="mt-2 mb-7 text-base text-slate on-dark:text-mute">{t('Nous serons ravis de vous répondre dans les plus brefs délais.')}</p>
             <ContactMessageForm />
           </div>
         </Reveal>

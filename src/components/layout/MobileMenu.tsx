@@ -32,7 +32,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <motion.div
-            className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-navy-950/60"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -58,7 +58,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 type="button"
                 onClick={onClose}
                 aria-label={tr('Fermer le menu')}
-                className="inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy hover:bg-light"
+                className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-navy hover:bg-light"
               >
                 <X aria-hidden className="size-5" />
               </button>
@@ -81,7 +81,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                             type="button"
                             aria-expanded={isOpen}
                             onClick={() => setExpanded(isOpen ? null : item.label)}
-                            className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left font-display text-base font-semibold text-navy hover:bg-light"
+                            className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-left font-display text-base font-semibold text-navy hover:bg-light"
                           >
                             {t(item.label)}
                             <ChevronDown aria-hidden className={cn('size-4 text-slate transition-transform', isOpen && 'rotate-180')} />
@@ -125,7 +125,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                           end={item.href === '/'}
                           className={({ isActive }) =>
                             cn(
-                              'block rounded-xl px-3 py-3 font-display text-base font-semibold',
+                              'block rounded-lg px-3 py-3 font-display text-base font-semibold',
                               isActive ? 'bg-brand-50 text-brand' : 'text-navy hover:bg-light',
                             )
                           }

@@ -80,14 +80,14 @@ export default function AIDataPage() {
             <RevealGroup className="mt-8 grid flex-1 gap-4 lg:auto-rows-fr">
               {principles.map((p) => (
                 <RevealItem key={p.title} className="h-full">
-                  <div className="flex h-full items-center gap-4 rounded-2xl border border-line bg-white p-5 shadow-card">
+                  <div className="flex h-full items-center gap-4 rounded-lg border border-line bg-white p-5 shadow-card">
                     {p.icon && (
-                      <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand">
+                      <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand">
                         <p.icon className="size-5" strokeWidth={1.8} />
                       </span>
                     )}
                     <div>
-                      <h3 className="font-display text-base font-semibold text-navy">{t(p.title)}</h3>
+                      <h3 className="type-h4 text-navy">{t(p.title)}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-slate">{t(p.description)}</p>
                     </div>
                   </div>
@@ -99,7 +99,7 @@ export default function AIDataPage() {
             <Reveal className="h-full">
               <Link
                 to={projectHref(autofix.slug)}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
               >
                 <div className="aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-64 lg:flex-1">
                   <img
@@ -114,7 +114,7 @@ export default function AIDataPage() {
                 </div>
                 <div className="p-6">
                   <p className="eyebrow text-brand">{t('Étude de cas · IA embarquée')}</p>
-                  <h3 className="mt-2 font-display text-xl font-bold text-navy">{t(autofix.title)}</h3>
+                  <h3 className="type-h3 mt-2 text-navy">{t(autofix.title)}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate">{t(autofix.description)}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">{t('Lire l’étude de cas')}{' '}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                   </span>

@@ -56,7 +56,7 @@ export default function ServicesPage() {
             }
           />
           <Reveal>
-            <p className="max-w-lg text-[0.95rem] leading-relaxed text-slate lg:border-l lg:border-line lg:pl-8">{tr('Du concept au déploiement, nous vous accompagnons à chaque étape de votre transformation digitale avec des solutions sur mesure, performantes et durables.')}</p>
+            <p className="max-w-lg text-base leading-relaxed text-slate lg:border-l lg:border-line lg:pl-8">{tr('Du concept au déploiement, nous vous accompagnons à chaque étape de votre transformation digitale avec des solutions sur mesure, performantes et durables.')}</p>
           </Reveal>
         </div>
         <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

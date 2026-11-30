@@ -43,18 +43,18 @@ export default function AboutPage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <SectionTitle eyebrow={tr('Notre histoire')} title={tr('Une passion devenue réalité')} />
-            <Reveal className="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-slate">
+            <Reveal className="mt-6 space-y-4 text-base leading-relaxed text-slate">
               <p>{tr('Nashsoft Systems est née d’une vision simple : utiliser la technologie comme un levier pour créer des opportunités et résoudre des problèmes réels. Fondée au Cameroun par une équipe de passionnés, l’entreprise a grandi autour d’une conviction forte : l’innovation doit être accessible, utile et adaptée aux réalités locales.')}</p>
               <p>{tr('Aujourd’hui, Nashsoft Systems accompagne des entreprises, des organisations et des particuliers dans leurs projets digitaux, en combinant expertise technique, créativité et engagement.')}</p>
               <p className="pt-2">
                 <span className="block font-display text-xl font-semibold text-brand italic">{tr('Nashsoft Systems')}</span>
-                <span className="text-[0.85rem]">{tr('L’innovation au service de votre avenir.')}</span>
+                <span className="text-sm">{tr('L’innovation au service de votre avenir.')}</span>
               </p>
             </Reveal>
           </div>
 
           <Reveal delay={0.1} className="relative">
-            <div className="overflow-hidden rounded-3xl shadow-[0_40px_80px_-40px_rgb(6_20_38/0.5)]">
+            <div className="overflow-hidden rounded-lg shadow-float">
               <img
                 src="/images/about-story.webp"
                 alt={tr('L’équipe Nashsoft Systems réunie autour d’un ordinateur portable')}
@@ -65,9 +65,9 @@ export default function AboutPage() {
                 className="aspect-[4/3] size-full object-cover"
               />
             </div>
-            <figure className="relative mx-4 -mt-16 rounded-2xl border border-line bg-white/95 p-6 shadow-float backdrop-blur sm:absolute sm:right-[-1.5rem] sm:bottom-[-2rem] sm:mx-0 sm:mt-0 sm:w-72 lg:right-[-2.5rem]">
+            <figure className="relative mx-4 -mt-16 rounded-lg border border-line bg-white p-6 shadow-float sm:absolute sm:right-[-1.5rem] sm:bottom-[-2rem] sm:mx-0 sm:mt-0 sm:w-72 lg:right-[-2.5rem]">
               <Quote aria-hidden className="size-7 text-brand" strokeWidth={2.2} />
-              <blockquote className="mt-3 text-[0.9rem] leading-relaxed text-navy">{tr('Nous croyons en un avenir où chaque idée peut devenir une solution digitale puissante.')}</blockquote>
+              <blockquote className="mt-3 text-base leading-relaxed text-navy">{tr('Nous croyons en un avenir où chaque idée peut devenir une solution digitale puissante.')}</blockquote>
               <figcaption className="mt-3 font-display text-sm font-semibold text-brand italic">{tr('— Nashsoft Systems')}</figcaption>
             </figure>
           </Reveal>
@@ -87,14 +87,14 @@ export default function AboutPage() {
           <RevealGroup className="grid gap-5 sm:grid-cols-2">
             {missionVision.map((m) => (
               <RevealItem key={m.title}>
-                <article className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition-colors hover:border-brand-300/40">
+                <article className="h-full rounded-lg border border-line-dark bg-navy-900 p-7 transition-colors hover:border-brand-300">
                   {m.icon && (
                     <span aria-hidden className="inline-flex size-12 items-center justify-center rounded-full bg-brand text-white">
                       <m.icon className="size-6" strokeWidth={1.8} />
                     </span>
                   )}
-                  <h3 className="mt-6 font-display text-xl font-bold text-white">{tr(m.title)}</h3>
-                  <p className="mt-3 text-[0.92rem] leading-relaxed text-slate-300">{tr(m.description)}</p>
+                  <h3 className="type-h3 mt-6 text-white">{tr(m.title)}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-mute">{tr(m.description)}</p>
                 </article>
               </RevealItem>
             ))}
@@ -110,8 +110,8 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <RevealItem key={v.title} className={i > 0 ? 'lg:border-l lg:border-line lg:pl-8' : ''}>
                 {v.icon && <v.icon aria-hidden className="size-8 text-brand" strokeWidth={1.6} />}
-                <h3 className="mt-4 font-display text-[1.02rem] font-semibold text-navy">{tr(v.title)}</h3>
-                <p className="mt-2 pr-4 text-[0.85rem] leading-relaxed text-slate">{tr(v.description)}</p>
+                <h3 className="type-h4 mt-4 text-navy">{tr(v.title)}</h3>
+                <p className="mt-2 pr-4 text-sm leading-relaxed text-slate">{tr(v.description)}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -146,7 +146,7 @@ export default function AboutPage() {
           <RevealGroup className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {teamDisciplines.map((t, i) => (
               <RevealItem key={t.title}>
-                <article className="group h-full overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-shadow hover:shadow-card-hover">
+                <article className="group h-full overflow-hidden rounded-lg border border-line bg-white shadow-card transition-shadow hover:shadow-card-hover">
                   <div className="aspect-[4/3] overflow-hidden">
                     <img
                       src={teamImages[i]}
@@ -160,12 +160,12 @@ export default function AboutPage() {
                   </div>
                   <div className="relative p-4 pt-6">
                     {t.icon && (
-                      <span aria-hidden className="absolute -top-5 left-4 inline-flex size-10 items-center justify-center rounded-xl bg-white text-brand shadow-card">
+                      <span aria-hidden className="absolute -top-5 left-4 inline-flex size-10 items-center justify-center rounded-lg bg-white text-brand shadow-card">
                         <t.icon className="size-5" strokeWidth={1.8} />
                       </span>
                     )}
-                    <h3 className="font-display text-[0.95rem] font-semibold text-navy">{tr(t.title)}</h3>
-                    <p className="mt-1 text-[0.8rem] leading-snug text-slate">{tr(t.description)}</p>
+                    <h3 className="type-h4 text-navy">{tr(t.title)}</h3>
+                    <p className="mt-1 text-sm leading-snug text-slate">{tr(t.description)}</p>
                   </div>
                 </article>
               </RevealItem>

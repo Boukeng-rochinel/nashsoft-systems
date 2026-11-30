@@ -55,7 +55,7 @@ export function Lightbox({ items, theme, title, index, onClose, onNavigate }: Li
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div className="absolute inset-0 bg-navy-950/90 backdrop-blur-md" onClick={onClose} aria-hidden />
+          <div className="absolute inset-0 bg-navy-950/90" onClick={onClose} aria-hidden />
           <div
             ref={dialog}
             role="dialog"
@@ -65,9 +65,9 @@ export function Lightbox({ items, theme, title, index, onClose, onNavigate }: Li
             className="relative flex w-full max-w-5xl flex-col items-center outline-none"
           >
             <div className="mb-4 flex w-full items-center justify-between gap-4 text-white">
-              <p className="text-sm text-slate-300" aria-live="polite">
+              <p className="text-sm text-mute" aria-live="polite">
                 <span className="font-display font-semibold text-white">{t(item.title)}</span>
-                <span className="ml-2 text-slate-400">
+                <span className="ml-2 text-mute">
                   {index! + 1} / {items.length}
                 </span>
               </p>
@@ -75,7 +75,7 @@ export function Lightbox({ items, theme, title, index, onClose, onNavigate }: Li
                 type="button"
                 onClick={onClose}
                 aria-label={t('Fermer la galerie')}
-                className="inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                className="inline-flex size-10 items-center justify-center rounded-full bg-navy-800 text-white transition-colors hover:bg-navy-800"
               >
                 <X aria-hidden className="size-5" />
               </button>
@@ -98,7 +98,7 @@ export function Lightbox({ items, theme, title, index, onClose, onNavigate }: Li
                     <Laptop variant={item.variant} theme={theme} title={t(title)} />
                   )}
                 </div>
-                <figcaption className="mt-6 max-w-xl text-center text-sm text-slate-300">{t(item.caption)}</figcaption>
+                <figcaption className="mt-6 max-w-xl text-center text-sm text-mute">{t(item.caption)}</figcaption>
               </motion.figure>
             </AnimatePresence>
 
@@ -107,7 +107,7 @@ export function Lightbox({ items, theme, title, index, onClose, onNavigate }: Li
                 type="button"
                 onClick={() => go(-1)}
                 aria-label={t('Image précédente')}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-brand-300/60 hover:bg-white/10"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-line-dark text-white transition-colors hover:border-brand-300 hover:bg-navy-800"
               >
                 <ChevronLeft aria-hidden className="size-5" />
               </button>
@@ -115,7 +115,7 @@ export function Lightbox({ items, theme, title, index, onClose, onNavigate }: Li
                 type="button"
                 onClick={() => go(1)}
                 aria-label={t('Image suivante')}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-brand-300/60 hover:bg-white/10"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-line-dark text-white transition-colors hover:border-brand-300 hover:bg-navy-800"
               >
                 <ChevronRight aria-hidden className="size-5" />
               </button>

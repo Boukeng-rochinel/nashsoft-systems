@@ -129,14 +129,14 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 12, scale: 0.98 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-3 top-[84px] bottom-3 z-50 flex origin-bottom-right flex-col overflow-hidden rounded-xl bg-white shadow-[0_20px_60px_-20px_rgb(6_20_38/0.45)] ring-1 ring-black/5 sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-24 sm:h-[min(560px,calc(100dvh-8rem))] sm:w-[350px]"
+      className="fixed inset-x-3 top-[84px] bottom-3 z-50 flex origin-bottom-right flex-col overflow-hidden rounded-lg bg-white shadow-float ring-1 ring-black/5 sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-24 sm:h-[min(560px,calc(100dvh-8rem))] sm:w-[350px]"
     >
       {/* Header — solid brand bar */}
       <div className="flex items-center gap-3 bg-brand px-4 py-3 text-white">
         <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
           <img src={site.logo.mark} alt="" className="size-5" />
         </span>
-        <h2 id="chat-title" className="min-w-0 flex-1 truncate font-display text-[0.95rem] font-semibold text-white">
+        <h2 id="chat-title" className="type-h4 min-w-0 flex-1 truncate text-white">
           {t('Nash · Assistant Nashsoft')}
         </h2>
         {!onlyWelcome && (
@@ -145,7 +145,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
             onClick={reset}
             aria-label={t('Nouvelle conversation')}
             title={t('Nouvelle conversation')}
-            className="inline-flex size-8 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
+            className="inline-flex size-8 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-navy-800 hover:text-white"
           >
             <RotateCcw aria-hidden className="size-4" />
           </button>
@@ -154,7 +154,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label={t('Fermer l’assistant')}
-          className="inline-flex size-8 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15"
+          className="inline-flex size-8 items-center justify-center rounded-full text-white transition-colors hover:bg-navy-800"
         >
           <X aria-hidden className="size-5" strokeWidth={2.4} />
         </button>
@@ -162,17 +162,17 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
 
       {/* Conversation */}
       <div ref={logRef} role="log" aria-live="polite" aria-relevant="additions" className="flex-1 space-y-3 overflow-y-auto px-4 pt-4 pb-5">
-        <p className="text-center text-[0.72rem] text-slate">{openedAt}</p>
+        <p className="text-center text-xs text-slate">{openedAt}</p>
 
         {messages.map((m) =>
           m.role === 'user' ? (
             <div key={m.id} className="flex justify-end">
-              <p className="max-w-[80%] rounded-lg bg-brand px-3.5 py-2.5 text-[0.85rem] leading-relaxed whitespace-pre-wrap text-white">{m.content}</p>
+              <p className="max-w-[80%] rounded-lg bg-brand px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap text-white">{m.content}</p>
             </div>
           ) : (
             <div key={m.id} className="relative pl-2.5">
               <BotAvatar />
-              <div className="max-w-[82%] rounded-lg bg-[#eef2f6] px-3.5 py-3 text-[0.85rem] leading-relaxed text-navy">
+              <div className="max-w-[82%] rounded-lg bg-mist px-3.5 py-3 text-sm leading-relaxed text-navy">
                 <RichText text={t(m.content)} />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
         {pending && (
           <div className="relative pl-2.5" aria-label={t('L’assistant rédige une réponse')}>
             <BotAvatar />
-            <div className="inline-flex gap-1 rounded-lg bg-[#eef2f6] px-4 py-3.5">
+            <div className="inline-flex gap-1 rounded-lg bg-mist px-4 py-3.5">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="size-1.5 animate-bounce rounded-full bg-slate/60" style={{ animationDelay: `${i * 0.15}s` }} />
               ))}
@@ -198,7 +198,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
                 <button
                   type="button"
                   onClick={() => submit(t(s))}
-                  className="rounded-lg bg-brand px-4 py-2.5 text-right text-[0.85rem] font-medium text-white transition-colors hover:bg-brand-600"
+                  className="rounded-lg bg-brand px-4 py-2.5 text-right text-sm font-medium text-white transition-colors hover:bg-brand-600"
                 >
                   {t(s)}
                 </button>
@@ -208,7 +208,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
         )}
 
         {error && error.code === 'not_configured' && (
-          <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-[0.8rem] text-amber-900">
+          <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
             <p className="font-semibold">{t('L’assistant sera bientôt disponible.')}</p>
             <p className="mt-1">{t('En attendant, notre équipe vous répond directement :')}</p>
             <div className="mt-2.5 flex flex-col gap-1.5">
@@ -223,7 +223,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
         )}
 
         {error && error.code !== 'not_configured' && error.code !== 'aborted' && (
-          <div role="alert" className="flex items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-[0.8rem] text-red-800">
+          <div role="alert" className="flex items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
             <span>{t(error.message)}</span>
             <button
               type="button"
@@ -251,7 +251,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder={t('Écrivez votre message…')}
-            className="max-h-28 min-h-9 flex-1 resize-none bg-transparent py-2 text-[0.85rem] text-ink outline-none placeholder:text-slate"
+            className="max-h-28 min-h-9 flex-1 resize-none bg-transparent py-2 text-sm text-ink outline-none placeholder:text-slate"
           />
           <button
             type="submit"
@@ -262,7 +262,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
             <SendHorizontal aria-hidden className="size-[18px]" />
           </button>
         </div>
-        <p className="border-t border-line py-2.5 text-center text-[0.7rem] text-slate">
+        <p className="border-t border-line py-2.5 text-center text-xs text-slate">
           <Link to="/confidentialite" className="underline underline-offset-2 hover:text-navy">
             {t('Politique de confidentialité')}
           </Link>

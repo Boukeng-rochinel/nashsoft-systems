@@ -70,7 +70,7 @@ export default function SolutionsPage() {
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <SectionTitle eyebrow={t('Nos solutions')} title={t('Nos solutions par catégorie')} />
           <Reveal>
-            <p className="max-w-lg text-[0.95rem] leading-relaxed text-slate lg:border-l lg:border-line lg:pl-8">{t('Découvrez nos solutions adaptées à vos besoins. Chaque solution est conçue pour vous aider à être plus efficace, plus productif et plus compétitif.')}</p>
+            <p className="max-w-lg text-base leading-relaxed text-slate lg:border-l lg:border-line lg:pl-8">{t('Découvrez nos solutions adaptées à vos besoins. Chaque solution est conçue pour vous aider à être plus efficace, plus productif et plus compétitif.')}</p>
           </Reveal>
         </div>
         <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -78,15 +78,15 @@ export default function SolutionsPage() {
             <RevealItem key={c.title}>
               <Link
                 to={categoryLinks[c.title] ?? START_PROJECT_HREF}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-card-hover"
+                className="group flex h-full flex-col rounded-lg border border-line bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover"
               >
                 <div className="flex items-start gap-3.5">
-                  <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                  <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                     <c.icon className="size-5" strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h3 className="font-display text-[0.95rem] font-semibold text-navy">{t(c.title)}</h3>
-                    <p className="mt-1.5 text-[0.82rem] leading-relaxed text-slate">{t(c.description)}</p>
+                    <h3 className="type-h4 text-navy">{t(c.title)}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate">{t(c.description)}</p>
                   </div>
                 </div>
                 <span aria-hidden className="mt-auto ml-auto inline-flex size-8 translate-y-1 items-center justify-center rounded-full bg-light text-brand transition-colors group-hover:bg-brand group-hover:text-white">
@@ -129,12 +129,12 @@ export default function SolutionsPage() {
           <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {customSteps.map((s) => (
               <RevealItem key={s.title}>
-                <div className="h-full rounded-2xl border border-line bg-white p-5 shadow-card">
-                  <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand">
+                <div className="h-full rounded-lg border border-line bg-white p-5 shadow-card">
+                  <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-lg bg-brand-50 text-brand">
                     <s.icon className="size-5" strokeWidth={1.8} />
                   </span>
-                  <h3 className="mt-5 font-display text-[0.95rem] font-semibold text-navy">{t(s.title)}</h3>
-                  <p className="mt-2 text-[0.82rem] leading-relaxed text-slate">{t(s.description)}</p>
+                  <h3 className="type-h4 mt-5 text-navy">{t(s.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate">{t(s.description)}</p>
                 </div>
               </RevealItem>
             ))}

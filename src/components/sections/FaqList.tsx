@@ -11,7 +11,7 @@ export function FaqList({ items, className }: { items: Faq[]; className?: string
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <ul className={cn('divide-y divide-line rounded-2xl border border-line bg-white shadow-card', className)}>
+    <ul className={cn('divide-y divide-line rounded-lg border border-line bg-white shadow-card', className)}>
       {items.map((faq, i) => {
         const expanded = open === i
         const panelId = `${uid}-panel-${i}`
@@ -25,7 +25,7 @@ export function FaqList({ items, className }: { items: Faq[]; className?: string
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onClick={() => setOpen(expanded ? null : i)}
-                className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left font-display text-[0.95rem] font-semibold text-navy transition-colors hover:text-brand sm:px-6"
+                className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left font-display text-base font-semibold text-navy transition-colors hover:text-brand sm:px-6"
               >
                 {t(faq.question)}
                 <span
@@ -51,7 +51,7 @@ export function FaqList({ items, className }: { items: Faq[]; className?: string
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="px-5 pb-5 text-[0.9rem] leading-relaxed text-slate sm:px-6">{t(faq.answer)}</p>
+                  <p className="px-5 pb-5 text-base leading-relaxed text-slate sm:px-6">{t(faq.answer)}</p>
                 </motion.div>
               )}
             </AnimatePresence>

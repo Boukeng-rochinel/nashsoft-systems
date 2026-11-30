@@ -30,7 +30,7 @@ function ArticleView({ article }: { article: Article }) {
           description={
             <>
               {t(article.excerpt)}
-              <span className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-300">
+              <span className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mute">
                 <span className="font-semibold text-white">{t(article.author)}</span>
                 <span aria-hidden>·</span>
                 <time dateTime={article.date}>{formatDate(article.date)}</time>
@@ -48,10 +48,10 @@ function ArticleView({ article }: { article: Article }) {
             <Reveal className="space-y-10">
               {article.content.map((section, i) => (
                 <section key={section.heading ?? i}>
-                  {section.heading && <h2 className="font-display text-xl font-bold text-navy sm:text-2xl">{t(section.heading)}</h2>}
+                  {section.heading && <h2 className="type-h3 text-navy">{t(section.heading)}</h2>}
                   <div className={section.heading ? 'mt-4 space-y-4' : 'space-y-4'}>
                     {section.paragraphs.map((p) => (
-                      <p key={p} className={i === 0 && !section.heading ? 'text-lg leading-relaxed text-navy/85' : 'leading-[1.8] text-[#3c4a5f]'}>
+                      <p key={p} className={i === 0 && !section.heading ? 'text-lg leading-relaxed text-navy/85' : 'leading-[1.8] text-slate'}>
                         {t(p)}
                       </p>
                     ))}
@@ -59,7 +59,7 @@ function ArticleView({ article }: { article: Article }) {
                   {section.list && (
                     <ul className="mt-4 space-y-2.5">
                       {section.list.map((item) => (
-                        <li key={item} className="flex gap-3 leading-relaxed text-[#3c4a5f]">
+                        <li key={item} className="flex gap-3 leading-relaxed text-slate">
                           <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
                           {t(item)}
                         </li>
@@ -77,7 +77,7 @@ function ArticleView({ article }: { article: Article }) {
 
       {more.length > 0 && (
         <Section tone="light">
-          <h2 className="font-display text-2xl font-bold text-navy">{t('À lire aussi')}</h2>
+          <h2 className="type-h3 text-navy">{t('À lire aussi')}</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((a) => (
               <ArticleCard key={a.slug} article={a} />

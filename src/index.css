@@ -21,20 +21,34 @@
 
   /* Neutrals (light enterprise theme) */
   --color-ink: #0b1220;
-  --color-slate: #64748b;
+  --color-slate: #5b6b82;
   --color-light: #f5f8fc;
   --color-mist: #eef4fa;
   --color-line: #e3eaf3;
   --color-line-strong: #d3deeb;
 
-  /* Typography */
-  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Lexend Variable', 'Lexend', var(--font-sans);
+  /* Neutrals on dark sections — solid values, never translucent white. */
+  --color-mute: #a9b7ca; /* secondary text on navy */
+  --color-line-dark: #18304d; /* borders / dividers on navy */
 
-  /* Elevation — neutral shadows only, no coloured glow. */
-  --shadow-card: 0 1px 2px rgb(6 20 38 / 0.04), 0 4px 16px -4px rgb(6 20 38 / 0.06);
-  --shadow-card-hover: 0 2px 4px rgb(6 20 38 / 0.04), 0 16px 32px -14px rgb(6 20 38 / 0.18);
-  --shadow-float: 0 20px 50px -18px rgb(6 20 38 / 0.28);
+  /* Typography — one family: Inter Tight for headings, Inter for reading text. */
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter Tight Variable', 'Inter Tight', var(--font-sans);
+
+  /* Body scale (Tailwind defaults, tuned line-heights for reading). */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+
+  /* Elevation — flat by default; one soft shadow for floating layers only. */
+  --shadow-card: 0 1px 2px rgb(6 20 38 / 0.04);
+  --shadow-card-hover: 0 12px 28px -16px rgb(6 20 38 / 0.22);
+  --shadow-float: 0 16px 40px -16px rgb(6 20 38 / 0.3);
 
   /* Motion */
   --animate-float: float 7s ease-in-out infinite;
@@ -104,7 +118,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight text-navy;
+    @apply font-display font-bold tracking-tight text-navy;
     text-wrap: balance;
   }
 
@@ -113,7 +127,8 @@
   }
 
   ::selection {
-    background: rgb(8 125 255 / 0.18);
+    background: var(--color-brand-100);
+    color: var(--color-navy);
   }
 
   :focus-visible {
@@ -130,8 +145,62 @@
 /* ============================================================
    Utilities
    ============================================================ */
+/*
+ * Type scale — every heading on the site uses one of these. Fluid sizes, tight
+ * tracking and heavy weight give the crisp, editorial sports-club look.
+ *   type-display  homepage hero
+ *   type-h1       page heroes
+ *   type-h2       section titles, CTA band
+ *   type-h3       sub-sections, modal titles, featured cards
+ *   type-h4       card / list item titles
+ */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.55rem + 4.2vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.875rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  font-weight: 800;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+@utility type-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+}
+
 @utility eyebrow {
-  @apply font-display text-[0.7rem] font-bold tracking-[0.2em] uppercase;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 /*

@@ -44,19 +44,19 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
               aria-pressed={selected}
               onClick={() => select(f)}
               className={cn(
-                'relative inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 font-display text-sm font-semibold transition-colors',
-                selected ? 'text-white' : 'border border-line bg-white text-navy hover:border-brand/40 hover:text-brand',
+                'relative inline-flex shrink-0 items-center gap-2 rounded-md px-5 py-2.5 font-display text-sm font-semibold transition-colors',
+                selected ? 'text-white' : 'border border-line bg-white text-navy hover:border-brand hover:text-brand',
               )}
             >
               {selected && (
                 <motion.span
                   layoutId={`${groupId}-active`}
-                  className="absolute inset-0 rounded-full bg-brand"
+                  className="absolute inset-0 rounded-md bg-brand"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}
               <span className="relative">{t(f)}</span>
-              <span className={cn('relative rounded-full px-1.5 text-[0.7rem]', selected ? 'bg-white/20' : 'bg-light text-slate')}>{count(f)}</span>
+              <span className={cn('relative rounded-sm px-1.5 text-xs', selected ? 'bg-navy-800' : 'bg-light text-slate')}>{count(f)}</span>
             </button>
           )
         })}

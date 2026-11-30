@@ -9,7 +9,7 @@ export function LanguageSwitcher({ tone = 'light', className }: { tone?: 'light'
   const dark = tone === 'dark'
 
   return (
-    <div role="group" aria-label={t('Changer de langue')} className={cn('flex items-center gap-1.5 text-[0.8rem] font-semibold tracking-wide', className)}>
+    <div role="group" aria-label={t('Changer de langue')} className={cn('flex items-center gap-1.5 text-sm font-semibold tracking-wide', className)}>
       {languages.map((l, i) => {
         const selected = l.code === language
         return (
@@ -27,7 +27,7 @@ export function LanguageSwitcher({ tone = 'light', className }: { tone?: 'light'
               onClick={() => setLanguage(l.code)}
               className={cn(
                 'px-0.5 py-1 transition-colors focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none',
-                selected ? (dark ? 'text-brand-300' : 'text-brand') : dark ? 'text-slate-400 hover:text-white' : 'text-navy/60 hover:text-navy',
+                selected ? (dark ? 'text-brand-300' : 'text-brand') : dark ? 'text-mute hover:text-white' : 'text-navy/60 hover:text-navy',
               )}
             >
               {tr(l.short)}

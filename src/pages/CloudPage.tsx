@@ -68,9 +68,9 @@ export default function CloudPage() {
               }
               description={t('Chaque couche est conçue pour être reproductible, observable et sécurisée. Vos équipes savent ce qui tourne, où, et dans quel état.')}
             />
-            <Reveal className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <Reveal className="mt-8 rounded-lg border border-line-dark bg-navy-900 p-5">
               <p className="font-display text-sm font-semibold text-white">{t('Haute disponibilité')}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{t('Réplication des données, sauvegardes hors site et supervision continue pour réduire les interruptions de service.')}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-mute">{t('Réplication des données, sauvegardes hors site et supervision continue pour réduire les interruptions de service.')}</p>
             </Reveal>
           </div>
           <ArchitectureStack layers={architecture} icons={architectureIcons} />

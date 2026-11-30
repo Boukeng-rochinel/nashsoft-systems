@@ -19,19 +19,19 @@ export default function NotFoundPage() {
   usePageMeta(pageSeo.notFound)
 
   return (
-    <section data-theme="dark" className="relative isolate overflow-hidden bg-navy-950 text-slate-300">
+    <section data-theme="dark" className="relative isolate overflow-hidden bg-navy-950 text-mute">
       <NOutline className="absolute top-1/2 right-[-10%] -z-10 hidden w-[42rem] -translate-y-1/2 opacity-40 lg:block" />
       <Container className="flex min-h-[72vh] flex-col justify-center py-20">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-brand-300 font-display text-[6rem] leading-none font-semibold tracking-tighter sm:text-[9rem]"
+          className="text-brand-300 font-display text-[6rem] leading-none font-extrabold tracking-tighter sm:text-[9rem]"
         >
           404
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="max-w-xl">
-          <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl">{t('Cette page s’est perdue dans le code.')}</h1>
-          <p className="mt-4 leading-relaxed text-slate-300">{t('L’adresse demandée n’existe pas ou a été déplacée. Revenez à l’accueil ou explorez l’une de nos rubriques.')}</p>
+          <h1 className="type-h1 mt-4 text-white">{t('Cette page s’est perdue dans le code.')}</h1>
+          <p className="mt-4 leading-relaxed text-mute">{t('L’adresse demandée n’existe pas ou a été déplacée. Revenez à l’accueil ou explorez l’une de nos rubriques.')}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink to="/" icon={ArrowLeft} arrow={false}>{t('Retour à l’accueil')}</ButtonLink>
             <ButtonLink to="/demarrer-un-projet" variant="outline-dark">{t('Démarrer un projet')}</ButtonLink>
@@ -47,13 +47,13 @@ export default function NotFoundPage() {
             <li key={s.href}>
               <Link
                 to={s.href}
-                className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-sm text-white transition-colors hover:border-brand-300/40 hover:bg-white/[0.06]"
+                className="group flex items-center justify-between rounded-lg border border-line-dark bg-navy-900 px-4 py-3.5 text-sm text-white transition-colors hover:border-brand-300 hover:bg-navy-900"
               >
                 <span className="flex items-center gap-3">
                   <s.icon aria-hidden className="size-4 text-brand-300" />
                   {t(s.label)}
                 </span>
-                <ArrowUpRight aria-hidden className="size-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
+                <ArrowUpRight aria-hidden className="size-4 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-300" />
               </Link>
             </li>
           ))}

@@ -15,7 +15,7 @@ import {
 import { submitContactRequest } from '@/lib/api'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
-import { glassButton } from '@/lib/styles'
+import { solidButton } from '@/lib/styles'
 import { Link } from '@/i18n/router'
 import { useCaptcha } from '@/hooks/useCaptcha'
 import { Turnstile } from './Turnstile'
@@ -57,7 +57,7 @@ function Field({
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className={cn('text-[0.8rem] font-medium', dark ? 'text-slate-200' : 'text-navy')}>
+        <label htmlFor={id} className={cn('text-sm font-medium', dark ? 'text-mute' : 'text-navy')}>
           {tr(label)}
           {required ? (
             <span aria-hidden className={dark ? 'text-brand-300' : 'text-brand'}>
@@ -65,7 +65,7 @@ function Field({
               *
             </span>
           ) : (
-            <span className={cn('font-normal', dark ? 'text-slate-400' : 'text-slate')}>{' '}{tr('(optionnel)')}</span>
+            <span className={cn('font-normal', dark ? 'text-mute' : 'text-slate')}>{' '}{tr('(optionnel)')}</span>
           )}
         </label>
         {hint}
@@ -82,9 +82,9 @@ function Field({
 
 const fieldClass = (tone: Tone, invalid: boolean) =>
   cn(
-    'w-full rounded-xl border text-sm transition-[border-color,box-shadow] outline-none focus:ring-4',
+    'w-full rounded-lg border text-sm transition-[border-color,box-shadow] outline-none focus:ring-4',
     tone === 'dark'
-      ? 'border-white/12 bg-white/[0.04] text-white placeholder:text-slate-400 focus:border-brand-300/70 focus:ring-brand-300/10 [&>option]:bg-white [&>option]:text-navy'
+      ? 'border-line-dark bg-navy-900 text-white placeholder:text-mute focus:border-brand-300 focus:ring-brand-300 [&>option]:bg-white [&>option]:text-navy'
       : 'border-line-strong bg-white text-navy placeholder:text-slate/70 focus:border-brand focus:ring-brand/10',
     invalid && (tone === 'dark' ? 'border-red-400/70' : 'border-red-400'),
   )
@@ -92,7 +92,7 @@ const fieldClass = (tone: Tone, invalid: boolean) =>
 function IconInput({ icon: Icon, tone, children }: { icon: LucideIcon; tone: Tone; children: ReactNode }) {
   return (
     <div className="relative">
-      <Icon aria-hidden className={cn('pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2', tone === 'dark' ? 'text-slate-400' : 'text-slate')} />
+      <Icon aria-hidden className={cn('pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2', tone === 'dark' ? 'text-mute' : 'text-slate')} />
       {children}
     </div>
   )
@@ -102,7 +102,7 @@ function SelectWrap({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
     <div className="relative">
       {children}
-      <ChevronDown aria-hidden className={cn('pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2', tone === 'dark' ? 'text-slate-400' : 'text-slate')} />
+      <ChevronDown aria-hidden className={cn('pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2', tone === 'dark' ? 'text-mute' : 'text-slate')} />
     </div>
   )
 }
@@ -161,13 +161,13 @@ export function ContactForm({ tone = 'light', defaultProjectType, withCompany = 
           exit={{ opacity: 0 }}
           className="flex flex-col items-center py-10 text-center"
         >
-          <span className={cn('inline-flex size-14 items-center justify-center rounded-full', dark ? 'bg-brand-300/10 text-brand-300' : 'bg-brand-50 text-brand')}>
+          <span className={cn('inline-flex size-14 items-center justify-center rounded-full', dark ? 'bg-line-dark text-brand-300' : 'bg-brand-50 text-brand')}>
             <CircleCheck aria-hidden className="size-7" />
           </span>
-          <h3 className={cn('mt-5 font-display text-xl font-bold', dark ? 'text-white' : 'text-navy')}>
+          <h3 className={cn('type-h3 mt-5', dark ? 'text-white' : 'text-navy')}>
             {tr(status.kind === 'sent' ? 'Merci, votre demande est envoyée !' : 'Plus qu’un clic pour envoyer votre demande')}
           </h3>
-          <p className={cn('mt-2 max-w-sm text-sm leading-relaxed', dark ? 'text-slate-300' : 'text-slate')}>
+          <p className={cn('mt-2 max-w-sm text-sm leading-relaxed', dark ? 'text-mute' : 'text-slate')}>
             {status.kind === 'sent' ? (
               <>{tr('Un chef de projet vous recontacte sous 24 h ouvrées. Pensez à vérifier vos courriers indésirables.')}</>
             ) : (
@@ -305,7 +305,7 @@ export function ContactForm({ tone = 'light', defaultProjectType, withCompany = 
               hint={
                 <span
                   aria-live="polite"
-                  className={cn('text-[0.7rem] tabular-nums', descriptionLength > DESCRIPTION_MAX ? 'text-red-500' : dark ? 'text-slate-400' : 'text-slate')}
+                  className={cn('text-xs tabular-nums', descriptionLength > DESCRIPTION_MAX ? 'text-red-500' : dark ? 'text-mute' : 'text-slate')}
                 >
                   {descriptionLength}/{DESCRIPTION_MAX}
                 </span>
@@ -324,7 +324,7 @@ export function ContactForm({ tone = 'light', defaultProjectType, withCompany = 
           </div>
 
           <div className="sm:col-span-2">
-            <label className={cn('flex cursor-pointer items-start gap-3 text-[0.8rem] leading-relaxed', dark ? 'text-slate-300' : 'text-slate')}>
+            <label className={cn('flex cursor-pointer items-start gap-3 text-sm leading-relaxed', dark ? 'text-mute' : 'text-slate')}>
               <input
                 type="checkbox"
                 aria-invalid={!!errors.consent}
@@ -348,7 +348,7 @@ export function ContactForm({ tone = 'light', defaultProjectType, withCompany = 
           )}
 
           {serverError && (
-            <p role="alert" className="rounded-xl border border-red-300/60 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2">
+            <p role="alert" className="rounded-lg border border-red-300/60 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2">
               {tr(serverError)}
             </p>
           )}
@@ -356,7 +356,7 @@ export function ContactForm({ tone = 'light', defaultProjectType, withCompany = 
           <button
             type="submit"
             disabled={isSubmitting}
-            className={cn('group inline-flex h-13 items-center justify-center gap-2.5 rounded-full font-display text-[0.95rem] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-70 sm:col-span-2', glassButton)}
+            className={cn('group inline-flex h-13 items-center justify-center gap-2.5 rounded-md font-display text-base font-semibold transition-colors disabled:pointer-events-none disabled:opacity-70 sm:col-span-2', solidButton)}
           >
             {isSubmitting ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Send aria-hidden className="size-4" />}
             {tr(isSubmitting ? 'Envoi en cours…' : submitLabel)}

@@ -5,7 +5,7 @@ import { faqs, nextSteps, startProjectHighlights, startProjectReasons } from '@/
 import { isProjectType } from '@/lib/validation'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/cn'
-import { glassButton } from '@/lib/styles'
+import { solidButton } from '@/lib/styles'
 import { pageSeo } from '@/data/seo'
 import { Section } from '@/components/ui/Section'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -39,48 +39,48 @@ export default function StartProjectPage() {
       {/* Why us + form, side by side (reference design) */}
       <Section tone="dark" id="formulaire" className="scroll-mt-20">
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.15fr]">
-          <Reveal className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm sm:p-8">
-            <h2 className="text-2xl font-bold text-white sm:text-[1.7rem]">{t('Pourquoi')}{' '}<AccentText tone="dark">{t('nous choisir ?')}</AccentText>
+          <Reveal className="flex h-full flex-col rounded-lg border border-line-dark bg-navy-900 p-6 sm:p-8">
+            <h2 className="type-h3 text-white">{t('Pourquoi')}{' '}<AccentText tone="dark">{t('nous choisir ?')}</AccentText>
             </h2>
             <ul className="mt-8 grid gap-7 sm:grid-cols-2">
               {startProjectReasons.map((r) => (
                 <li key={r.title}>
                   {r.icon && (
-                    <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-xl bg-brand text-white">
+                    <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-lg bg-brand text-white">
                       <r.icon className="size-5" strokeWidth={1.8} />
                     </span>
                   )}
-                  <h3 className="mt-4 font-display text-[1.02rem] font-semibold text-white">{t(r.title)}</h3>
-                  <p className="mt-1.5 text-[0.85rem] leading-relaxed text-slate-300">{t(r.description)}</p>
+                  <h3 className="type-h4 mt-4 text-white">{t(r.title)}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-mute">{t(r.description)}</p>
                 </li>
               ))}
             </ul>
             <a
               href={site.contact.phoneHref}
-              className={cn('group mt-auto flex items-center gap-4 rounded-2xl p-5 transition-colors max-lg:mt-10 lg:mt-10', glassButton)}
+              className={cn('group mt-auto flex items-center gap-4 rounded-lg p-5 transition-colors max-lg:mt-10 lg:mt-10', solidButton)}
             >
-              <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15">
+              <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-navy-800">
                 <Phone className="size-5" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-display font-semibold">{t('Vous préférez en parler de vive voix ?')}</span>
-                <span className="block text-[0.82rem] text-white/85">{t('Appelez-nous au')}{' '}{t(site.contact.phone)} · {t(site.contact.hours)}
+                <span className="block text-sm text-white/85">{t('Appelez-nous au')}{' '}{t(site.contact.phone)} · {t(site.contact.hours)}
                 </span>
               </span>
-              <span aria-hidden className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-1">
+              <span aria-hidden className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-navy-800 transition-transform group-hover:translate-x-1">
                 <ArrowRight className="size-4" />
               </span>
             </a>
           </Reveal>
 
-          <Reveal delay={0.1} className="rounded-3xl border border-white/10 bg-navy-900/70 p-6 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] backdrop-blur-sm sm:p-8">
+          <Reveal delay={0.1} className="rounded-lg border border-line-dark bg-navy-900 p-6 shadow-float sm:p-8">
             <div className="mb-7 flex items-start gap-4">
-              <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand-300 ring-1 ring-brand/30">
+              <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-navy-800 text-brand-300">
                 <ClipboardList className="size-5" />
               </span>
               <div>
-                <h2 className="font-display text-xl font-bold text-white">{t('Formulaire de projet')}</h2>
-                <p className="mt-1 text-[0.85rem] text-slate-300">{t('Quelques informations suffisent : nous revenons vers vous sous 24 h ouvrées.')}</p>
+                <h2 className="type-h3 text-white">{t('Formulaire de projet')}</h2>
+                <p className="mt-1 text-sm text-mute">{t('Quelques informations suffisent : nous revenons vers vous sous 24 h ouvrées.')}</p>
               </div>
             </div>
             <ContactForm tone="dark" defaultProjectType={isProjectType(type) ? type : undefined} />
@@ -101,15 +101,15 @@ export default function StartProjectPage() {
         <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {nextSteps.map((step, i) => (
             <RevealItem key={step.title}>
-              <div className="relative h-full rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-card-hover">
+              <div className="relative h-full rounded-lg border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-card-hover">
                 <div className="flex items-center justify-between">
-                  <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand">
+                  <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-lg bg-brand-50 text-brand">
                     <step.icon className="size-5" strokeWidth={1.8} />
                   </span>
                   <span className="font-display text-sm font-bold text-brand/40 tabular-nums">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 font-display text-[1.02rem] font-semibold text-navy">{t(step.title)}</h3>
-                <p className="mt-2 text-[0.85rem] leading-relaxed text-slate">{t(step.description)}</p>
+                <h3 className="type-h4 mt-5 text-navy">{t(step.title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate">{t(step.description)}</p>
               </div>
             </RevealItem>
           ))}

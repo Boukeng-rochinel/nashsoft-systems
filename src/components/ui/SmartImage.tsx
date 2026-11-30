@@ -22,7 +22,7 @@ export function SmartImage({ wrapperClassName, className, tone = 'light', alt = 
   return (
     <div className={cn('relative overflow-hidden', status === 'loading' && cn('skeleton', tone === 'dark' && 'skeleton-dark'), wrapperClassName)}>
       {status === 'error' ? (
-        <div role="img" aria-label={t(alt)} className={cn('flex size-full items-center justify-center', tone === 'dark' ? 'bg-navy-900 text-slate-500' : 'bg-mist text-slate/60')}>
+        <div role="img" aria-label={t(alt)} className={cn('flex size-full items-center justify-center', tone === 'dark' ? 'bg-navy-900 text-mute' : 'bg-mist text-slate/60')}>
           <ImageOff aria-hidden className="size-6" />
         </div>
       ) : (

@@ -45,12 +45,12 @@ function useRouteScopedToggle() {
   return [open, setOpen] as const
 }
 
-const panel = 'rounded-xl border border-line bg-white shadow-[0_24px_60px_-24px_rgb(6_20_38/0.35)]'
+const panel = 'rounded-lg border border-line bg-white shadow-float'
 
 function MenuLinks({ group, current }: { group: NavGroup; current: string }) {
   return (
     <>
-      <p className="font-display text-[0.92rem] font-semibold text-navy">{tr(group.title)}</p>
+      <p className="font-display text-base font-semibold text-navy">{tr(group.title)}</p>
       <ul className={cn('mt-3.5 space-y-2.5', group.split && 'grid grid-cols-2 gap-x-10 gap-y-2.5 space-y-0')}>
         {group.links.map((link) => {
           const here = current === link.href
@@ -60,7 +60,7 @@ function MenuLinks({ group, current }: { group: NavGroup; current: string }) {
                 to={link.href}
                 aria-current={here ? 'page' : undefined}
                 className={cn(
-                  'block text-[0.85rem] leading-snug transition-colors hover:text-brand focus-visible:text-brand',
+                  'block text-sm leading-snug transition-colors hover:text-brand focus-visible:text-brand',
                   here ? 'font-medium text-brand' : 'text-slate',
                 )}
               >
@@ -79,7 +79,7 @@ function MenuCta({ link, className }: { link: NavLinkItem; className?: string })
     <Link
       to={link.href}
       className={cn(
-        'group inline-flex items-center gap-1.5 rounded-full border border-brand/60 px-4 py-1.5 text-[0.82rem] font-semibold text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white',
+        'group inline-flex items-center gap-1.5 rounded-md border border-brand px-4 py-1.5 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white',
         className,
       )}
     >
@@ -100,13 +100,13 @@ function MegaMenu({ menu }: { menu: NavMenu }) {
         <ul className="grid grid-cols-3 gap-x-10 gap-y-8">
           {menu.products.map((product) => (
             <li key={product.href} className="flex flex-col">
-              <p className="flex items-center gap-2 font-display text-[0.95rem] font-semibold text-navy">
+              <p className="flex items-center gap-2 font-display text-base font-semibold text-navy">
                 {tr(product.title)}
                 {product.isNew && (
-                  <span className="rounded bg-brand px-1.5 py-0.5 text-[0.6rem] font-bold tracking-wide text-white uppercase">{tr('Nouveau')}</span>
+                  <span className="rounded bg-brand px-1.5 py-0.5 text-xs font-bold tracking-wide text-white uppercase">{tr('Nouveau')}</span>
                 )}
               </p>
-              <p className="mt-2 flex-1 text-[0.85rem] leading-relaxed text-slate">{tr(product.summary)}</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">{tr(product.summary)}</p>
               <p className="mt-2.5 text-xs text-slate">
                 <span className="font-semibold text-navy/80">{tr('Secteur :')}</span> {tr(product.meta)}
               </p>
@@ -115,8 +115,8 @@ function MegaMenu({ menu }: { menu: NavMenu }) {
           ))}
         </ul>
         <div className="mt-8 flex items-center justify-between border-t border-line pt-5">
-          <p className="text-[0.82rem] text-slate">{tr('Des produits conçus, développés et maintenus par nos équipes à Douala.')}</p>
-          <Link to={menu.cta.href} className="group inline-flex items-center gap-1 text-[0.82rem] font-semibold text-brand">
+          <p className="text-sm text-slate">{tr('Des produits conçus, développés et maintenus par nos équipes à Douala.')}</p>
+          <Link to={menu.cta.href} className="group inline-flex items-center gap-1 text-sm font-semibold text-brand">
             {tr(menu.cta.label)}
             <ChevronRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -130,7 +130,7 @@ function MegaMenu({ menu }: { menu: NavMenu }) {
       <div className={cn(panel, 'flex px-8 py-7')}>
         <div className="w-[320px] pr-8">
           <Logo tone="light" asLink={false} />
-          <p className="mt-4 text-[0.85rem] leading-relaxed text-slate">{tr(site.description)}</p>
+          <p className="mt-4 text-sm leading-relaxed text-slate">{tr(site.description)}</p>
           <ul className="mt-5 flex items-center gap-2.5">
             <li>
               <a
@@ -267,8 +267,8 @@ function Dropdown({ item, tone, active }: { item: NavItem; tone: NavTone; active
  */
 const navLinkClass = (dark: boolean, active: boolean) =>
   cn(
-    'relative block py-2 text-[0.875rem] font-medium transition-colors focus-visible:underline focus-visible:underline-offset-8 focus-visible:outline-none',
-    active ? (dark ? 'text-brand-300' : 'text-brand') : dark ? 'text-slate-300 hover:text-white' : 'text-navy/70 hover:text-navy',
+    'relative block py-2 text-sm font-medium transition-colors focus-visible:underline focus-visible:underline-offset-8 focus-visible:outline-none',
+    active ? (dark ? 'text-brand-300' : 'text-brand') : dark ? 'text-mute hover:text-white' : 'text-navy/70 hover:text-navy',
   )
 
 function ActiveBar({ tone }: { tone: NavTone }) {
@@ -299,8 +299,8 @@ export function Navbar({ tone }: { tone: NavTone }) {
       data-theme={dark ? 'dark' : 'light'}
       className={cn(
         'sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300',
-        dark ? 'border-b border-white/[0.08] bg-navy-950' : 'border-b border-line bg-white',
-        scrolled && (dark ? 'shadow-[0_8px_24px_-16px_rgb(0_0_0/0.6)]' : 'shadow-[0_6px_20px_-16px_rgb(6_20_38/0.25)]'),
+        dark ? 'border-b border-line-dark bg-navy-950' : 'border-b border-line bg-white',
+        scrolled && 'shadow-card',
       )}
     >
       <a
@@ -351,7 +351,7 @@ export function Navbar({ tone }: { tone: NavTone }) {
             aria-label={tr('Ouvrir le menu')}
             className={cn(
               'inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden',
-              dark ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-light',
+              dark ? 'text-white hover:bg-navy-800' : 'text-navy hover:bg-light',
             )}
           >
             <Menu aria-hidden className="size-5" />

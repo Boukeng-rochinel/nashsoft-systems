@@ -71,7 +71,7 @@ export default function InsightsPage() {
                 onClick={() => select(c)}
                 className={cn(
                   'shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
-                  active ? 'border-brand bg-brand text-white' : 'border-line bg-white text-navy hover:border-brand/40 hover:text-brand',
+                  active ? 'border-brand bg-brand text-white' : 'border-line bg-white text-navy hover:border-brand hover:text-brand',
                 )}
               >
                 {t(c)}

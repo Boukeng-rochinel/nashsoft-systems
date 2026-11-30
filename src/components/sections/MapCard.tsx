@@ -12,7 +12,7 @@ const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${query}`
 /** Illustrated stand-in shown until Google Maps may load (it sets third-party cookies). */
 function MapPlaceholder({ onLoad }: { onLoad: () => void }) {
   return (
-    <div className="relative size-full overflow-hidden bg-[#e8f1fb] on-dark:bg-navy-900">
+    <div className="relative size-full overflow-hidden bg-brand-50 on-dark:bg-navy-900">
       <svg aria-hidden viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         {/* Wouri estuary */}
         <path d="M-10 120 C 40 110 70 150 110 160 S 170 230 150 280 L -10 280 Z" className="fill-[#b9d7f5] on-dark:fill-brand/25" />
@@ -39,14 +39,14 @@ function MapPlaceholder({ onLoad }: { onLoad: () => void }) {
           <span aria-hidden className="absolute -bottom-1 left-1/2 h-2 w-5 -translate-x-1/2 rounded-full bg-navy/20 blur-[2px]" />
           <MapPin aria-hidden className="relative size-9 fill-brand text-white drop-shadow-md" strokeWidth={1.6} />
         </span>
-        <span className="mb-3 rounded-lg bg-white px-3 py-1.5 text-[0.72rem] leading-tight font-semibold text-navy shadow-card">{t('Nashsoft Systems')}<span className="block font-normal text-slate">{t('Siège social')}</span>
+        <span className="mb-3 rounded-lg bg-white px-3 py-1.5 text-xs leading-tight font-semibold text-navy shadow-card">{t('Nashsoft Systems')}<span className="block font-normal text-slate">{t('Siège social')}</span>
         </span>
       </div>
 
       <button
         type="button"
         onClick={onLoad}
-        className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[0.72rem] font-semibold text-brand shadow-card transition-colors hover:bg-brand hover:text-white"
+        className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-brand shadow-card transition-colors hover:bg-brand hover:text-white"
       >
         <Navigation aria-hidden className="size-3.5" />{t('Afficher la carte interactive')}</button>
     </div>
@@ -64,8 +64,8 @@ export function MapCard({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-2xl border border-line bg-white',
-        'on-dark:border-white/10 on-dark:bg-white/[0.03]',
+        'overflow-hidden rounded-lg border border-line bg-white',
+        'on-dark:border-line-dark on-dark:bg-navy-900',
         className,
       )}
     >
@@ -83,16 +83,16 @@ export function MapCard({ className }: { className?: string }) {
         )}
       </div>
 
-      <div className="flex items-center gap-3 border-t border-line px-5 py-4 on-dark:border-white/10">
+      <div className="flex items-center gap-3 border-t border-line px-5 py-4 on-dark:border-line-dark">
         <Building2 aria-hidden className="size-[18px] shrink-0 text-brand on-dark:text-brand-300" strokeWidth={1.8} />
-        <p className="min-w-0 flex-1 text-[0.88rem] text-slate on-dark:text-slate-300">
+        <p className="min-w-0 flex-1 text-sm text-slate on-dark:text-mute">
           <span className="font-semibold text-navy on-dark:text-white">{t('Notre siège social')}</span> · {t(site.contact.city)}
         </p>
         <a
           href={MAPS_URL}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex shrink-0 items-center gap-1 text-[0.82rem] font-semibold text-brand transition-colors hover:text-brand-600 on-dark:text-brand-300"
+          className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-600 on-dark:text-brand-300"
         >
           {t('Itinéraire')}
           <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>

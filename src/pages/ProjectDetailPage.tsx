@@ -40,7 +40,7 @@ function GalleryThumb({ project, index, onOpen, large = false }: { project: Proj
     <button
       type="button"
       onClick={() => onOpen(index)}
-      className="group relative block w-full overflow-hidden rounded-xl border border-line bg-navy text-left shadow-card focus-visible:ring-2 focus-visible:ring-brand"
+      className="group relative block w-full overflow-hidden rounded-lg border border-line bg-navy text-left shadow-card focus-visible:ring-2 focus-visible:ring-brand"
       aria-label={tr('Agrandir : {0}', [item.title])}
     >
       <div className={large ? 'aspect-[16/10]' : 'aspect-[4/3]'}>
@@ -98,7 +98,7 @@ function ProjectDetail({ project }: { project: Project }) {
       <Section tone="white">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:gap-12">
           <Reveal>
-            <h2 className="font-display text-xl font-bold text-navy">{tr('Aperçu du projet')}</h2>
+            <h2 className="type-h3 text-navy">{tr('Aperçu du projet')}</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate">{tr(project.description)}</p>
             <ul className="mt-6 space-y-3.5">
               {project.features.map((f) => (
@@ -114,21 +114,21 @@ function ProjectDetail({ project }: { project: Project }) {
             </ul>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="font-display text-xl font-bold text-navy">{tr('Technologies utilisées')}</h2>
+            <h2 className="type-h3 text-navy">{tr('Technologies utilisées')}</h2>
             <ul className="mt-5 grid grid-cols-3 gap-4">
               {project.technologies.map((name) => {
                 const tech = getTechnology(name)
                 return (
                   <li key={name} className="flex flex-col items-center gap-2 text-center">
                     <TechMark tech={tech} size="lg" />
-                    <span className="text-[0.7rem] font-medium text-navy">{tr(tech.name)}</span>
+                    <span className="text-xs font-medium text-navy">{tr(tech.name)}</span>
                   </li>
                 )
               })}
             </ul>
           </Reveal>
           <Reveal delay={0.16}>
-            <h2 className="font-display text-xl font-bold text-navy">{tr('Aperçu visuel')}</h2>
+            <h2 className="type-h3 text-navy">{tr('Aperçu visuel')}</h2>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {project.gallery.slice(0, 4).map((g, i) => (
                 <GalleryThumb key={g.id} project={project} index={i} onOpen={setLightbox} />
@@ -148,22 +148,22 @@ function ProjectDetail({ project }: { project: Project }) {
       <Section tone="light">
         <div className="grid gap-5 md:grid-cols-2">
           <Reveal className="h-full">
-            <article className="h-full rounded-2xl border border-line bg-white p-7 shadow-card sm:p-8">
-              <span aria-hidden className="inline-flex size-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100">
+            <article className="h-full rounded-lg border border-line bg-white p-7 shadow-card sm:p-8">
+              <span aria-hidden className="inline-flex size-12 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-100">
                 <CircleAlert className="size-6" strokeWidth={1.8} />
               </span>
               <p className="eyebrow mt-6 text-amber-600">{tr('Le problème')}</p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-navy">{tr('Le défi à relever')}</h2>
+              <h2 className="type-h3 mt-2 text-navy">{tr('Le défi à relever')}</h2>
               <p className="mt-4 leading-relaxed text-slate">{tr(project.problem)}</p>
             </article>
           </Reveal>
           <Reveal delay={0.1} className="h-full">
-            <article className="relative h-full overflow-hidden rounded-2xl bg-navy p-7 text-slate-300 sm:p-8" data-theme="dark">
-              <span aria-hidden className="relative inline-flex size-12 items-center justify-center rounded-xl bg-brand text-white">
+            <article className="relative h-full overflow-hidden rounded-lg bg-navy p-7 text-mute sm:p-8" data-theme="dark">
+              <span aria-hidden className="relative inline-flex size-12 items-center justify-center rounded-lg bg-brand text-white">
                 <Lightbulb className="size-6" strokeWidth={1.8} />
               </span>
               <p className="eyebrow relative mt-6 text-brand-300">{tr('La solution')}</p>
-              <h2 className="relative mt-2 font-display text-2xl font-bold text-white">{tr('Notre réponse')}</h2>
+              <h2 className="type-h3 relative mt-2 text-white">{tr('Notre réponse')}</h2>
               <p className="relative mt-4 leading-relaxed">{tr(project.solution)}</p>
             </article>
           </Reveal>
@@ -198,7 +198,7 @@ function ProjectDetail({ project }: { project: Project }) {
             />
             <ul className="mt-8 flex flex-wrap gap-2">
               {project.technologies.map((t) => (
-                <li key={t} className="rounded-lg bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-brand-300 ring-1 ring-white/10">
+                <li key={t} className="rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-medium text-brand-300 ring-1 ring-line-dark">
                   {tr(t)}
                 </li>
               ))}
@@ -234,11 +234,11 @@ function ProjectDetail({ project }: { project: Project }) {
         <RevealGroup className="grid gap-5 md:grid-cols-3">
           {project.outcomes.map((o) => (
             <RevealItem key={o.title}>
-              <div className="h-full rounded-2xl border border-brand-100 bg-light p-6">
+              <div className="h-full rounded-lg border border-brand-100 bg-light p-6">
                 <span aria-hidden className="inline-flex size-9 items-center justify-center rounded-full bg-brand text-white">
                   <Check className="size-4" strokeWidth={3} />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-semibold text-navy">{tr(o.title)}</h3>
+                <h3 className="type-h4 mt-5 text-navy">{tr(o.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate">{tr(o.description)}</p>
               </div>
             </RevealItem>
@@ -247,14 +247,14 @@ function ProjectDetail({ project }: { project: Project }) {
 
         {/* Prev / next */}
         <nav aria-label={tr('Autres projets')} className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
-          <Link to={projectHref(prev.slug)} className="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-light">
+          <Link to={projectHref(prev.slug)} className="group flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-light">
             <ArrowLeft aria-hidden className="size-5 text-brand transition-transform group-hover:-translate-x-1" />
             <span>
               <span className="block text-xs text-slate">{tr('Projet précédent')}</span>
               <span className="font-display font-semibold text-navy">{tr(prev.title)}</span>
             </span>
           </Link>
-          <Link to={projectHref(next.slug)} className="group flex items-center justify-end gap-4 rounded-xl p-3 text-right transition-colors hover:bg-light">
+          <Link to={projectHref(next.slug)} className="group flex items-center justify-end gap-4 rounded-lg p-3 text-right transition-colors hover:bg-light">
             <span>
               <span className="block text-xs text-slate">{tr('Projet suivant')}</span>
               <span className="font-display font-semibold text-navy">{tr(next.title)}</span>

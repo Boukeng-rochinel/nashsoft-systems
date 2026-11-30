@@ -33,7 +33,7 @@ export function ExpertiseGrid({ items, service, className }: ExpertiseGridProps)
               type="button"
               onClick={() => setActive(item)}
               aria-haspopup="dialog"
-              className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-white text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-line bg-white text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <div className="relative aspect-[3/2] w-full overflow-hidden bg-mist">
                 <img
@@ -46,12 +46,12 @@ export function ExpertiseGrid({ items, service, className }: ExpertiseGridProps)
                   className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div aria-hidden className="absolute inset-0 bg-navy-950/15" />
-                <span aria-hidden className="absolute bottom-4 left-5 inline-flex size-11 items-center justify-center rounded-xl bg-white text-brand shadow-card">
+                <span aria-hidden className="absolute bottom-4 left-5 inline-flex size-11 items-center justify-center rounded-lg bg-white text-brand shadow-card">
                   <item.icon className="size-5" strokeWidth={1.8} />
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-lg font-semibold text-navy">{tr(item.title)}</h3>
+                <h3 className="type-h4 text-navy">{tr(item.title)}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">{tr(item.description)}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">{tr('En savoir plus')}{' '}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -81,7 +81,7 @@ function ExpertiseDialog({ item, service, onClose }: { item: Expertise | null; s
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div className="absolute inset-0 bg-navy-950/70 backdrop-blur-sm" onClick={onClose} aria-hidden />
+          <div className="absolute inset-0 bg-navy-950/70" onClick={onClose} aria-hidden />
           <motion.div
             ref={dialog}
             role="dialog"
@@ -92,16 +92,16 @@ function ExpertiseDialog({ item, service, onClose }: { item: Expertise | null; s
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl outline-none sm:rounded-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl outline-none sm:rounded-lg"
           >
             <div className="relative aspect-[21/9] shrink-0 overflow-hidden bg-mist">
               <img src={item.image} alt={tr(item.imageAlt)} width={1200} height={800} className="size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-navy-950/45" />
               <div className="absolute right-6 bottom-5 left-6 flex items-center gap-3">
-                <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand">
+                <span aria-hidden className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-white text-brand">
                   <item.icon className="size-5" strokeWidth={1.8} />
                 </span>
-                <h2 id="expertise-title" className="font-display text-xl font-bold text-white sm:text-2xl">
+                <h2 id="expertise-title" className="type-h3 text-white">
                   {tr(item.title)}
                 </h2>
               </div>
@@ -109,7 +109,7 @@ function ExpertiseDialog({ item, service, onClose }: { item: Expertise | null; s
                 type="button"
                 onClick={onClose}
                 aria-label={tr('Fermer')}
-                className="absolute top-4 right-4 inline-flex size-10 items-center justify-center rounded-full bg-navy-950/50 text-white backdrop-blur transition-colors hover:bg-navy-950/75"
+                className="absolute top-4 right-4 inline-flex size-10 items-center justify-center rounded-full bg-navy-950/50 text-white transition-colors hover:bg-navy-950/75"
               >
                 <X aria-hidden className="size-5" />
               </button>
@@ -139,7 +139,7 @@ function ExpertiseDialog({ item, service, onClose }: { item: Expertise | null; s
                       <li key={t.name} className="inline-flex items-center gap-2 rounded-full border border-line bg-light py-1 pr-3 pl-1 text-sm text-navy">
                         <span
                           aria-hidden
-                          className="inline-flex size-6 items-center justify-center rounded-full text-[0.6rem] font-bold"
+                          className="inline-flex size-6 items-center justify-center rounded-full text-xs font-bold"
                           style={{ backgroundColor: t.color, color: t.foreground ?? '#fff' }}
                         >
                           {tr(t.mono)}

@@ -131,8 +131,8 @@ export function ServiceDetailView({ service, heroTitle, heroImage, children, sho
             <FeatureGrid items={service.features} columns={2} className="mt-10" />
           </div>
           <Reveal className="lg:pt-24">
-            <div className="rounded-2xl border border-brand-100 bg-light p-6 sm:p-8">
-              <h3 className="font-display text-lg font-semibold text-navy">{tr('Livrables')}</h3>
+            <div className="rounded-lg border border-brand-100 bg-light p-6 sm:p-8">
+              <h3 className="type-h4 text-navy">{tr('Livrables')}</h3>
               <p className="mt-1 text-sm text-slate">{tr('Ce que vous recevez à chaque projet.')}</p>
               <ul className="mt-6 space-y-3.5">
                 {service.deliverables.map((d) => (
@@ -177,13 +177,13 @@ export function ServiceDetailView({ service, heroTitle, heroImage, children, sho
       {/* Other services */}
       <Section tone="light" spacing="sm">
         <Reveal>
-          <h2 className="font-display text-sm font-semibold text-navy">{tr('Découvrez nos autres expertises')}</h2>
+          <h2 className="type-h4 text-navy">{tr('Découvrez nos autres expertises')}</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {others.map((s) => (
               <li key={s.slug}>
                 <Link
                   to={serviceHref(s.slug)}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm text-navy transition-colors hover:border-brand/40 hover:text-brand"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm text-navy transition-colors hover:border-brand hover:text-brand"
                 >
                   <s.icon aria-hidden className="size-4 text-brand" />
                   {tr(s.title)}
